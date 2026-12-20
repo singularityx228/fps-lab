@@ -4,6 +4,14 @@
 // vram: bellek kapasitesi (GB), tdp: tipik masaüstü güç (W)
 
 const GPU_DATABASE = [
+    // NVIDIA GTX 10
+    { id: "gtx1050_ti", name: "NVIDIA GeForce GTX 1050 Ti", score: 24, vram: 4, vendor: "nvidia", arch: "pascal", rtFactor: 0.15, tdp: 75 },
+    { id: "gtx1060_6gb", name: "NVIDIA GeForce GTX 1060 6GB", score: 36, vram: 6, vendor: "nvidia", arch: "pascal", rtFactor: 0.18, tdp: 120 },
+    { id: "gtx1070", name: "NVIDIA GeForce GTX 1070", score: 52, vram: 8, vendor: "nvidia", arch: "pascal", rtFactor: 0.20, tdp: 150 },
+    { id: "gtx1070_ti", name: "NVIDIA GeForce GTX 1070 Ti", score: 58, vram: 8, vendor: "nvidia", arch: "pascal", rtFactor: 0.20, tdp: 180 },
+    { id: "gtx1080", name: "NVIDIA GeForce GTX 1080", score: 66, vram: 8, vendor: "nvidia", arch: "pascal", rtFactor: 0.22, tdp: 180 },
+    { id: "gtx1080_ti", name: "NVIDIA GeForce GTX 1080 Ti", score: 86, vram: 11, vendor: "nvidia", arch: "pascal", rtFactor: 0.24, tdp: 250 },
+
     // NVIDIA GTX 16
     { id: "gtx1650", name: "NVIDIA GeForce GTX 1650", score: 34, vram: 4, vendor: "nvidia", arch: "gtx16", rtFactor: 0.25, tdp: 75 },
     { id: "gtx1650_super", name: "NVIDIA GeForce GTX 1650 SUPER", score: 44, vram: 4, vendor: "nvidia", arch: "gtx16", rtFactor: 0.28, tdp: 100 },
@@ -32,6 +40,7 @@ const GPU_DATABASE = [
     { id: "rtx3090_ti", name: "NVIDIA GeForce RTX 3090 Ti", score: 158, vram: 24, vendor: "nvidia", arch: "rtx30", rtFactor: 1.10, tdp: 450 },
 
     // NVIDIA RTX 40
+    { id: "rtx4050_laptop", name: "NVIDIA GeForce RTX 4050 (Laptop)", score: 62, vram: 6, vendor: "nvidia", arch: "rtx40", rtFactor: 1.05, tdp: 95 },
     { id: "rtx4060", name: "NVIDIA GeForce RTX 4060", score: 86, vram: 8, vendor: "nvidia", arch: "rtx40", rtFactor: 1.12, tdp: 115 },
     { id: "rtx4060_ti", name: "NVIDIA GeForce RTX 4060 Ti", score: 102, vram: 8, vendor: "nvidia", arch: "rtx40", rtFactor: 1.16, tdp: 160 },
     { id: "rtx4060_ti_16", name: "NVIDIA GeForce RTX 4060 Ti 16GB", score: 103, vram: 16, vendor: "nvidia", arch: "rtx40", rtFactor: 1.16, tdp: 165 },
@@ -44,8 +53,10 @@ const GPU_DATABASE = [
     { id: "rtx4090", name: "NVIDIA GeForce RTX 4090", score: 238, vram: 24, vendor: "nvidia", arch: "rtx40", rtFactor: 1.38, tdp: 450 },
 
     // NVIDIA RTX 50
+    { id: "rtx5050", name: "NVIDIA GeForce RTX 5050", score: 78, vram: 8, vendor: "nvidia", arch: "rtx50", rtFactor: 1.18, tdp: 130 },
     { id: "rtx5060", name: "NVIDIA GeForce RTX 5060", score: 108, vram: 8, vendor: "nvidia", arch: "rtx50", rtFactor: 1.28, tdp: 145 },
-    { id: "rtx5060_ti", name: "NVIDIA GeForce RTX 5060 Ti", score: 126, vram: 16, vendor: "nvidia", arch: "rtx50", rtFactor: 1.32, tdp: 180 },
+    { id: "rtx5060_ti_8", name: "NVIDIA GeForce RTX 5060 Ti 8GB", score: 124, vram: 8, vendor: "nvidia", arch: "rtx50", rtFactor: 1.32, tdp: 180 },
+    { id: "rtx5060_ti", name: "NVIDIA GeForce RTX 5060 Ti 16GB", score: 126, vram: 16, vendor: "nvidia", arch: "rtx50", rtFactor: 1.32, tdp: 180 },
     { id: "rtx5070", name: "NVIDIA GeForce RTX 5070", score: 152, vram: 12, vendor: "nvidia", arch: "rtx50", rtFactor: 1.36, tdp: 250 },
     { id: "rtx5070_ti", name: "NVIDIA GeForce RTX 5070 Ti", score: 188, vram: 16, vendor: "nvidia", arch: "rtx50", rtFactor: 1.42, tdp: 300 },
     { id: "rtx5080", name: "NVIDIA GeForce RTX 5080", score: 215, vram: 16, vendor: "nvidia", arch: "rtx50", rtFactor: 1.46, tdp: 360 },
@@ -61,9 +72,12 @@ const GPU_DATABASE = [
     { id: "rx5700xt", name: "AMD Radeon RX 5700 XT", score: 83, vram: 8, vendor: "amd", arch: "rdna1", rtFactor: 0.34, tdp: 225 },
 
     // AMD RX 6000
+    { id: "rx6500xt", name: "AMD Radeon RX 6500 XT", score: 42, vram: 4, vendor: "amd", arch: "rdna2", rtFactor: 0.45, tdp: 107 },
     { id: "rx6600", name: "AMD Radeon RX 6600", score: 72, vram: 8, vendor: "amd", arch: "rdna2", rtFactor: 0.62, tdp: 132 },
     { id: "rx6600xt", name: "AMD Radeon RX 6600 XT", score: 84, vram: 8, vendor: "amd", arch: "rdna2", rtFactor: 0.66, tdp: 160 },
+    { id: "rx6650xt", name: "AMD Radeon RX 6650 XT", score: 88, vram: 8, vendor: "amd", arch: "rdna2", rtFactor: 0.67, tdp: 180 },
     { id: "rx6700xt", name: "AMD Radeon RX 6700 XT", score: 102, vram: 12, vendor: "amd", arch: "rdna2", rtFactor: 0.70, tdp: 230 },
+    { id: "rx6750xt", name: "AMD Radeon RX 6750 XT", score: 108, vram: 12, vendor: "amd", arch: "rdna2", rtFactor: 0.71, tdp: 250 },
     { id: "rx6800", name: "AMD Radeon RX 6800", score: 124, vram: 16, vendor: "amd", arch: "rdna2", rtFactor: 0.74, tdp: 250 },
     { id: "rx6800xt", name: "AMD Radeon RX 6800 XT", score: 142, vram: 16, vendor: "amd", arch: "rdna2", rtFactor: 0.76, tdp: 300 },
     { id: "rx6900xt", name: "AMD Radeon RX 6900 XT", score: 150, vram: 16, vendor: "amd", arch: "rdna2", rtFactor: 0.78, tdp: 300 },
@@ -74,6 +88,7 @@ const GPU_DATABASE = [
     { id: "rx7600xt", name: "AMD Radeon RX 7600 XT", score: 88, vram: 16, vendor: "amd", arch: "rdna3", rtFactor: 0.80, tdp: 190 },
     { id: "rx7700xt", name: "AMD Radeon RX 7700 XT", score: 118, vram: 12, vendor: "amd", arch: "rdna3", rtFactor: 0.84, tdp: 245 },
     { id: "rx7800xt", name: "AMD Radeon RX 7800 XT", score: 142, vram: 16, vendor: "amd", arch: "rdna3", rtFactor: 0.86, tdp: 263 },
+    { id: "rx7900gre", name: "AMD Radeon RX 7900 GRE", score: 158, vram: 16, vendor: "amd", arch: "rdna3", rtFactor: 0.88, tdp: 260 },
     { id: "rx7900xt", name: "AMD Radeon RX 7900 XT", score: 174, vram: 20, vendor: "amd", arch: "rdna3", rtFactor: 0.90, tdp: 315 },
     { id: "rx7900xtx", name: "AMD Radeon RX 7900 XTX", score: 202, vram: 24, vendor: "amd", arch: "rdna3", rtFactor: 0.94, tdp: 355 },
     { id: "rx9070", name: "AMD Radeon RX 9070", score: 162, vram: 16, vendor: "amd", arch: "rdna4", rtFactor: 1.16, tdp: 220 },

@@ -131,10 +131,10 @@ function updateResults(result) {
             statusBadge.textContent = "FPS CAP AKTİF";
             statusBadge.className = "status";
         } else if (result.isBenchmark) {
-            statusBadge.textContent = "KALİBRE BENCHMARK";
+            statusBadge.textContent = "MATRİS KALİBRE";
             statusBadge.className = "status status-verified";
         } else {
-            statusBadge.textContent = "FRAME-TIME v4";
+            statusBadge.textContent = "FRAME-TIME v5";
             statusBadge.className = result.hzSaturated ? "status status-verified" : "status";
         }
     }

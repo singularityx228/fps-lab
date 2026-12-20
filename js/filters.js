@@ -43,8 +43,12 @@ function updateDatabaseStats() {
         gameCountEl.textContent = String(GAME_DATABASE.length);
     }
     const benchCountEl = document.getElementById("stat-bench-count");
-    if (benchCountEl && typeof BENCHMARK_DATABASE !== "undefined") {
-        benchCountEl.textContent = String(BENCHMARK_DATABASE.length);
+    if (benchCountEl) {
+        if (typeof BENCHMARK_COUNT === "number") {
+            benchCountEl.textContent = BENCHMARK_COUNT.toLocaleString("tr-TR");
+        } else if (typeof BENCHMARK_DATABASE !== "undefined") {
+            benchCountEl.textContent = String(BENCHMARK_DATABASE.length);
+        }
     }
 }
 

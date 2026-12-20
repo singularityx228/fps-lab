@@ -4,11 +4,15 @@
 
 const CPU_DATABASE = [
     // INTEL
+    { id: "i3_12100f", name: "Intel Core i3-12100F", score: 74, tdp: 45, vendor: "intel" },
+    { id: "i3_13100f", name: "Intel Core i3-13100F", score: 78, tdp: 48, vendor: "intel" },
     { id: "i5_9400f", name: "Intel Core i5-9400F", score: 62, tdp: 55, vendor: "intel" },
     { id: "i5_10400f", name: "Intel Core i5-10400F", score: 70, tdp: 60, vendor: "intel" },
     { id: "i5_11400f", name: "Intel Core i5-11400F", score: 78, tdp: 70, vendor: "intel" },
     { id: "i5_12400f", name: "Intel Core i5-12400F", score: 90, tdp: 60, vendor: "intel" },
+    { id: "i5_12600k", name: "Intel Core i5-12600K", score: 108, tdp: 90, vendor: "intel" },
     { id: "i5_13400f", name: "Intel Core i5-13400F", score: 96, tdp: 68, vendor: "intel" },
+    { id: "i5_13600k", name: "Intel Core i5-13600K", score: 122, tdp: 105, vendor: "intel" },
     { id: "i5_14400f", name: "Intel Core i5-14400F", score: 100, tdp: 70, vendor: "intel" },
     { id: "i5_14600k", name: "Intel Core i5-14600K", score: 126, tdp: 110, vendor: "intel" },
     { id: "i7_10700k", name: "Intel Core i7-10700K", score: 86, tdp: 95, vendor: "intel" },
@@ -22,14 +26,21 @@ const CPU_DATABASE = [
     { id: "i9_13900k", name: "Intel Core i9-13900K", score: 142, tdp: 155, vendor: "intel" },
     { id: "i9_14900k", name: "Intel Core i9-14900K", score: 146, tdp: 165, vendor: "intel" },
     { id: "i9_14900hx", name: "Intel Core i9-14900HX", score: 132, tdp: 95, vendor: "intel" },
+    { id: "ultra5_245k", name: "Intel Core Ultra 5 245K", score: 122, tdp: 95, vendor: "intel" },
+    { id: "ultra7_265k", name: "Intel Core Ultra 7 265K", score: 132, tdp: 115, vendor: "intel" },
+    { id: "ultra9_285k", name: "Intel Core Ultra 9 285K", score: 138, tdp: 125, vendor: "intel" },
 
     // AMD
     { id: "r5_3600", name: "AMD Ryzen 5 3600", score: 68, tdp: 55, vendor: "amd" },
+    { id: "r5_5500", name: "AMD Ryzen 5 5500", score: 74, tdp: 52, vendor: "amd" },
     { id: "r5_5600", name: "AMD Ryzen 5 5600", score: 86, tdp: 55, vendor: "amd" },
     { id: "r5_5600x", name: "AMD Ryzen 5 5600X", score: 90, tdp: 60, vendor: "amd" },
+    { id: "r5_7500f", name: "AMD Ryzen 5 7500F", score: 108, tdp: 58, vendor: "amd" },
     { id: "r5_7600", name: "AMD Ryzen 5 7600", score: 112, tdp: 60, vendor: "amd" },
     { id: "r5_7600x", name: "AMD Ryzen 5 7600X", score: 118, tdp: 75, vendor: "amd" },
+    { id: "r5_9600x", name: "AMD Ryzen 5 9600X", score: 128, tdp: 68, vendor: "amd" },
     { id: "r7_5700x", name: "AMD Ryzen 7 5700X", score: 98, tdp: 62, vendor: "amd" },
+    { id: "r7_5700x3d", name: "AMD Ryzen 7 5700X3D", score: 122, tdp: 72, vendor: "amd" },
     { id: "r7_5800x", name: "AMD Ryzen 7 5800X", score: 102, tdp: 82, vendor: "amd" },
     { id: "r7_5800x3d", name: "AMD Ryzen 7 5800X3D", score: 130, tdp: 78, vendor: "amd" },
     { id: "r7_7700x", name: "AMD Ryzen 7 7700X", score: 124, tdp: 85, vendor: "amd" },
