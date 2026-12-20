@@ -123,7 +123,7 @@
         <a href="#top" class="logo" aria-label="FPS Lab Ana Sayfa">
             <img class="logo-icon" src="logo.svg" alt="">
             <span>FPS<strong>LAB</strong></span>
-            <span class="logo-version">v3.0</span>
+            <span class="logo-version">v4.0</span>
         </a>
 
         <nav class="nav-links" aria-label="Ana menü">
@@ -231,8 +231,8 @@
                 </div>
                 <div class="hero-stat-divider" aria-hidden="true"></div>
                 <div class="hero-stat">
-                    <strong>Anlık</strong>
-                    <span>Termal Analiz</span>
+                    <strong id="stat-bench-count">768</strong>
+                    <span>Benchmark</span>
                 </div>
             </div>
         </div>
@@ -727,6 +727,18 @@
                     </div>
                 </div>
             </div>
+
+            <!-- LIVE GPU COMPARISON CHART -->
+            <div class="compare-panel">
+                <div class="compare-header">
+                    <div>
+                        <span class="result-eyebrow">CANLI BENCHMARK KARŞILAŞTIRMASI</span>
+                        <h3>Seçili Oyunda Ekran Kartı Sıralaması</h3>
+                    </div>
+                    <span class="compare-hint">Bir karta tıklayarak anında seçebilirsiniz</span>
+                </div>
+                <div id="gpuCompareList" class="compare-list"></div>
+            </div>
         </section>
 
         <!-- =========================
@@ -856,17 +868,17 @@
     </footer>
 
     <!-- DATABASE -->
-    <script src="data/gpus.js?v=7"></script>
-    <script src="data/cpus.js?v=7"></script>
-    <script src="data/games.js?v=7"></script>
-    <script src="data/benchmarks.js?v=7"></script>
+    <script src="data/gpus.js?v=8"></script>
+    <script src="data/cpus.js?v=8"></script>
+    <script src="data/games.js?v=8"></script>
+    <script src="data/benchmarks.js?v=8"></script>
 
     <!-- ENGINE -->
-    <script src="js/calculator.js?v=7"></script>
-    <script src="js/filters.js?v=7"></script>
-    <script src="js/ui.js?v=7"></script>
-    <script src="js/app.js?v=7"></script>
-    <script src="js/search.js?v=7"></script>
+    <script src="js/calculator.js?v=8"></script>
+    <script src="js/filters.js?v=8"></script>
+    <script src="js/ui.js?v=8"></script>
+    <script src="js/app.js?v=8"></script>
+    <script src="js/search.js?v=8"></script>
 
     <!-- OPTIONAL AUTH -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

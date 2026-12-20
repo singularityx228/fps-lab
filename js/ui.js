@@ -127,8 +127,16 @@ function updateResults(result) {
 
     const statusBadge = document.getElementById("resultStatusBadge");
     if (statusBadge) {
-        statusBadge.textContent = result.isCapped ? "FPS CAP AKTİF" : "FRAME-TIME v3";
-        statusBadge.className = result.hzSaturated ? "status status-verified" : "status";
+        if (result.isCapped) {
+            statusBadge.textContent = "FPS CAP AKTİF";
+            statusBadge.className = "status";
+        } else if (result.isBenchmark) {
+            statusBadge.textContent = "KALİBRE BENCHMARK";
+            statusBadge.className = "status status-verified";
+        } else {
+            statusBadge.textContent = "FRAME-TIME v4";
+            statusBadge.className = result.hzSaturated ? "status status-verified" : "status";
+        }
     }
 
     const hzChip = document.getElementById("hzMatchBadge");
@@ -282,6 +290,65 @@ function updateResults(result) {
             gpuRiskEl.style.color = r.color;
         }
     }
+
+    // Canlı Ekran Kartı Karşılaştırma Grafiği
+    renderGpuComparison(result);
+}
+
+function renderGpuComparison(result) {
+    const container = document.getElementById("gpuCompareList");
+    if (!container || typeof calculatePerformance !== "function" || typeof getConfiguration !== "function") {
+        return;
+    }
+
+    const baseConfig = getConfiguration();
+    const refIds = ["gtx1660_super", "rtx4060", "rtx3070", "rtx5070", "rx9070xt", "rtx4090", "rtx5090"];
+    const ids = refIds.includes(result.gpuId) ? refIds : [result.gpuId, ...refIds.slice(0, 6)];
+
+    const entries = ids.map(id => {
+        const sim = calculatePerformance({ ...baseConfig, gpu: id });
+        return sim ? { id, name: sim.gpu.replace("NVIDIA GeForce ", "").replace("AMD Radeon ", "").replace("Intel ", ""), fps: sim.averageFPS, active: id === result.gpuId } : null;
+    }).filter(Boolean).sort((a, b) => b.fps - a.fps);
+
+    const maxFps = Math.max(1, ...entries.map(e => e.fps));
+    container.innerHTML = "";
+
+    entries.forEach(entry => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = entry.active ? "compare-row is-active" : "compare-row";
+        row.title = `${entry.name} ile hesapla`;
+
+        const label = document.createElement("span");
+        label.className = "compare-label";
+        label.textContent = entry.name;
+
+        const track = document.createElement("span");
+        track.className = "compare-track";
+
+        const fill = document.createElement("span");
+        fill.className = "compare-fill";
+        fill.style.width = `${Math.max(6, Math.round((entry.fps / maxFps) * 100))}%`;
+        track.appendChild(fill);
+
+        const value = document.createElement("span");
+        value.className = "compare-fps";
+        value.textContent = `${entry.fps}`;
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(value);
+
+        row.addEventListener("click", function () {
+            const gpuSelect = document.getElementById("gpu");
+            if (gpuSelect) {
+                gpuSelect.value = entry.id;
+                runCalculator();
+            }
+        });
+
+        container.appendChild(row);
+    });
 }
 
 function getLatestSummaryText() {

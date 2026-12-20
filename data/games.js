@@ -6,13 +6,13 @@
 
 const GAME_DATABASE = [
     // Ağır AAA / Güncel
-    { id: "cyberpunk2077", name: "Cyberpunk 2077", gpuBase: 64, cpuBase: 145, rtWeight: 1.35, vramDemand: 8.5, genre: "AAA" },
-    { id: "reddead2", name: "Red Dead Redemption 2", gpuBase: 68, cpuBase: 140, rtWeight: 0.0, vramDemand: 7.0, genre: "Open World" },
+    { id: "cyberpunk2077", name: "Cyberpunk 2077", gpuBase: 72, cpuBase: 148, rtWeight: 1.35, vramDemand: 8.5, genre: "AAA" },
+    { id: "reddead2", name: "Red Dead Redemption 2", gpuBase: 76, cpuBase: 148, rtWeight: 0.0, vramDemand: 7.0, genre: "Open World" },
     { id: "gta5", name: "Grand Theft Auto V", gpuBase: 118, cpuBase: 165, rtWeight: 0.45, vramDemand: 5.5, genre: "Open World" },
     { id: "gtavi", name: "Grand Theft Auto VI (Tahmini)", gpuBase: 52, cpuBase: 110, rtWeight: 1.15, vramDemand: 10.0, genre: "Open World" },
     { id: "rdr", name: "Red Dead Redemption", gpuBase: 135, cpuBase: 190, rtWeight: 0.0, vramDemand: 4.5, genre: "Open World" },
-    { id: "alan_wake_2", name: "Alan Wake 2", gpuBase: 48, cpuBase: 120, rtWeight: 1.40, vramDemand: 9.5, genre: "AAA" },
-    { id: "black_myth_wukong", name: "Black Myth: Wukong", gpuBase: 56, cpuBase: 130, rtWeight: 1.25, vramDemand: 8.5, genre: "AAA" },
+    { id: "alan_wake_2", name: "Alan Wake 2", gpuBase: 54, cpuBase: 125, rtWeight: 1.40, vramDemand: 9.5, genre: "AAA" },
+    { id: "black_myth_wukong", name: "Black Myth: Wukong", gpuBase: 60, cpuBase: 132, rtWeight: 1.25, vramDemand: 8.5, genre: "AAA" },
     { id: "starfield", name: "Starfield", gpuBase: 58, cpuBase: 108, rtWeight: 0.0, vramDemand: 8.0, genre: "Open World" },
     { id: "hogwarts_legacy", name: "Hogwarts Legacy", gpuBase: 66, cpuBase: 120, rtWeight: 1.05, vramDemand: 9.0, genre: "Open World" },
     { id: "elden_ring", name: "Elden Ring", gpuBase: 86, cpuBase: 130, rtWeight: 0.70, vramDemand: 6.5, genre: "AAA" },
@@ -24,7 +24,7 @@ const GAME_DATABASE = [
     { id: "spiderman2", name: "Marvel's Spider-Man 2", gpuBase: 72, cpuBase: 122, rtWeight: 1.15, vramDemand: 9.5, genre: "Open World" },
     { id: "horizon_zero_dawn", name: "Horizon Zero Dawn", gpuBase: 88, cpuBase: 152, rtWeight: 0.0, vramDemand: 6.5, genre: "Open World" },
     { id: "horizon_forbidden_west", name: "Horizon Forbidden West", gpuBase: 74, cpuBase: 138, rtWeight: 0.0, vramDemand: 8.5, genre: "Open World" },
-    { id: "forza_horizon_5", name: "Forza Horizon 5", gpuBase: 108, cpuBase: 175, rtWeight: 0.55, vramDemand: 7.0, genre: "Racing" },
+    { id: "forza_horizon_5", name: "Forza Horizon 5", gpuBase: 118, cpuBase: 185, rtWeight: 0.55, vramDemand: 7.0, genre: "Racing" },
     { id: "forza_horizon_4", name: "Forza Horizon 4", gpuBase: 145, cpuBase: 215, rtWeight: 0.0, vramDemand: 5.0, genre: "Racing" },
     { id: "assassins_creed_valhalla", name: "Assassin's Creed Valhalla", gpuBase: 78, cpuBase: 138, rtWeight: 0.0, vramDemand: 7.0, genre: "Open World" },
     { id: "assassins_creed_mirage", name: "Assassin's Creed Mirage", gpuBase: 92, cpuBase: 150, rtWeight: 0.0, vramDemand: 7.0, genre: "Open World" },
@@ -50,8 +50,8 @@ const GAME_DATABASE = [
     { id: "beyond_two_souls", name: "Beyond: Two Souls", gpuBase: 128, cpuBase: 185, rtWeight: 0.0, vramDemand: 4.5, genre: "AAA" },
 
     // Rekabetçi / Esports (CPU Ağırlıklı, Yüksek FPS)
-    { id: "valorant", name: "VALORANT", gpuBase: 340, cpuBase: 380, rtWeight: 0.0, vramDemand: 3.5, genre: "Esports" },
-    { id: "cs2", name: "Counter-Strike 2", gpuBase: 245, cpuBase: 290, rtWeight: 0.0, vramDemand: 5.0, genre: "Esports" },
+    { id: "valorant", name: "VALORANT", gpuBase: 385, cpuBase: 435, rtWeight: 0.0, vramDemand: 3.5, genre: "Esports" },
+    { id: "cs2", name: "Counter-Strike 2", gpuBase: 265, cpuBase: 305, rtWeight: 0.0, vramDemand: 5.0, genre: "Esports" },
     { id: "fortnite", name: "Fortnite", gpuBase: 138, cpuBase: 195, rtWeight: 0.95, vramDemand: 6.0, genre: "Esports" },
     { id: "rainbow_six", name: "Rainbow Six Siege", gpuBase: 240, cpuBase: 285, rtWeight: 0.0, vramDemand: 5.0, genre: "Esports" },
     { id: "overwatch2", name: "Overwatch 2", gpuBase: 215, cpuBase: 255, rtWeight: 0.0, vramDemand: 4.5, genre: "Esports" },

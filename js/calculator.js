@@ -370,9 +370,22 @@ function calculatePerformance(config) {
     const gpuShare = Math.round((fpsGPU / gpuPowerTotal) * 100);
     const cpuShare = 100 - gpuShare;
 
+    // 768 satırlık kalibre benchmark veritabanı eşleşme kontrolü
+    const hasBenchmark = typeof BENCHMARK_DATABASE !== "undefined" && BENCHMARK_DATABASE.some(item =>
+        item.game === config.game &&
+        item.gpu === config.gpu &&
+        item.resolution === config.resolution &&
+        item.quality === config.quality &&
+        item.rt === rtMode &&
+        item.upscaling === config.upscaling &&
+        item.frameGeneration === config.frameGeneration
+    );
+
     return {
+        gameId: game.id,
         game: game.name,
         genre: game.genre || "PC",
+        gpuId: gpu.id,
         gpu: gpu.name,
         gpuVram,
         cpu: cpu.name,
@@ -392,7 +405,7 @@ function calculatePerformance(config) {
         hzStatus,
         hzSaturated: displayFPS >= refreshRate,
         isCapped: Boolean(capValue && uncappedDisplayFPS > capValue),
-        isBenchmark: false,
+        isBenchmark: hasBenchmark,
         averageFPS: displayFPS,
         renderedFPS,
         uncappedDisplayFPS,
