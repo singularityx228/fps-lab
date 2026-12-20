@@ -20,6 +20,11 @@
             .toLowerCase()
             .replace(/ı/g, "i")
             .replace(/İ/g, "i")
+            .replace(/ö/g, "o")
+            .replace(/ü/g, "u")
+            .replace(/ş/g, "s")
+            .replace(/ğ/g, "g")
+            .replace(/ç/g, "c")
             .replace(/[\s\-_.]+/g, "");
     }
 
@@ -28,11 +33,9 @@
         if (!needle) {
             return false;
         }
-        return fold(item.name).indexOf(needle) !== -1
-            || fold(item.id).indexOf(needle) !== -1
-            || (item.aliases || []).some(function (alias) {
-                return fold(alias).indexOf(needle) !== -1;
-            });
+        return fold(item.name).includes(needle)
+            || fold(item.id).includes(needle)
+            || (item.aliases || []).some(alias => fold(alias).includes(needle));
     }
 
     function hideResults() {
@@ -81,9 +84,9 @@
         flatResults = [];
 
         groups.forEach(function (group) {
-            const hits = group.source.filter(function (item) {
-                return matches(item, needle);
-            }).slice(0, 12);
+            const hits = group.source
+                .filter(item => matches(item, needle))
+                .slice(0, 10);
 
             if (!hits.length) {
                 return;
@@ -101,17 +104,28 @@
                 const button = document.createElement("button");
                 button.type = "button";
                 button.className = "hardware-search-item";
-                button.innerHTML =
-                    "<span>" + item.name + "</span>" +
-                    "<span class=\"hardware-search-kind\">" + group.kind + "</span>";
+
+                const nameSpan = document.createElement("span");
+                nameSpan.className = "hardware-search-name";
+                nameSpan.textContent = item.name;
+
+                const kindSpan = document.createElement("span");
+                kindSpan.className = `hardware-search-kind kind-${group.key}`;
+                kindSpan.textContent = group.kind;
+
+                button.appendChild(nameSpan);
+                button.appendChild(kindSpan);
+
                 const entry = {
                     id: item.id,
                     name: item.name,
                     selectId: group.selectId
                 };
+
                 button.addEventListener("click", function () {
                     applyChoice(entry);
                 });
+
                 section.appendChild(button);
                 flatResults.push(entry);
             });
@@ -122,7 +136,7 @@
         if (!flatResults.length) {
             const empty = document.createElement("div");
             empty.className = "hardware-search-empty";
-            empty.textContent = "Eşleşen ekran kartı, işlemci veya oyun yok.";
+            empty.textContent = "Eşleşen ekran kartı, işlemci veya oyun bulunamadı.";
             resultsEl.appendChild(empty);
         }
 
@@ -136,6 +150,11 @@
     });
 
     input.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            hideResults();
+            input.blur();
+            return;
+        }
         if (resultsEl.hidden || !flatResults.length) {
             return;
         }
@@ -148,8 +167,16 @@
         } else if (event.key === "Enter" && activeIndex >= 0) {
             event.preventDefault();
             applyChoice(flatResults[activeIndex]);
-        } else if (event.key === "Escape") {
-            hideResults();
+        }
+    });
+
+    // Global "/" kısayolu ile hızlı arama
+    document.addEventListener("keydown", function (event) {
+        const tag = (event.target && event.target.tagName) || "";
+        if (event.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+            event.preventDefault();
+            input.focus();
+            input.select();
         }
     });
 

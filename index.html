@@ -3,73 +3,24 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a14">
+    <meta name="google-site-verification" content="PZq-HVX4CWwk_kfqoIYYwxJFqxrDffpBiLegGARPI3k">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>FPS Lab — PC Performans & FPS Hesaplayıcı</title>
+    <meta name="description" content="FPS Lab: donanımını, oyununu ve grafik ayarlarını seç. Anlık tahmini FPS, 1% low, 0.1% low, darboğaz ve termal analizini hesapla.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://singularityx228.github.io/fps-lab/">
 
-    <meta
-        name="google-site-verification"
-        content="PZq-HVX4CWwk_kfqoIYYwxJFqxrDffpBiLegGARPI3k"
-    >
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FPS Lab — PC Performans & FPS Hesaplayıcı">
+    <meta property="og:description" content="Donanımını ve oyununu seç, tahmini FPS, darboğaz ve sıcaklık analizini anında gör.">
+    <meta property="og:url" content="https://singularityx228.github.io/fps-lab/">
+    <meta property="og:image" content="https://singularityx228.github.io/fps-lab/favicon.svg">
 
-    <title>FPS Lab | FPS Calculator</title>
-
-    <meta
-        name="description"
-        content="FPS Lab: donanımını, oyununu ve grafik ayarlarını seç. Tahmini FPS, 1% low ve darboğaz analizini hesapla."
-    >
-
-    <meta
-        name="robots"
-        content="index, follow"
-    >
-
-    <link
-        rel="canonical"
-        href="https://sdfsgedsfhstjhfghfda.github.io/fps-lab/"
-    >
-
-    <meta
-        property="og:type"
-        content="website"
-    >
-
-    <meta
-        property="og:title"
-        content="FPS Lab | FPS Calculator"
-    >
-
-    <meta
-        property="og:description"
-        content="Donanımını ve oyununu seç, tahmini FPS performansını hesapla."
-    >
-
-    <meta
-        property="og:url"
-        content="https://sdfsgedsfhstjhfghfda.github.io/fps-lab/"
-    >
-
-    <meta
-        property="og:image"
-        content="https://sdfsgedsfhstjhfghfda.github.io/fps-lab/favicon.svg"
-    >
-
-    <meta
-        name="twitter:card"
-        content="summary"
-    >
-
-    <meta
-        name="twitter:title"
-        content="FPS Lab | FPS Calculator"
-    >
-
-    <meta
-        name="twitter:description"
-        content="Donanımını ve oyununu seç, tahmini FPS performansını hesapla."
-    >
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FPS Lab — PC Performans & FPS Hesaplayıcı">
+    <meta name="twitter:description" content="Donanımını ve oyununu seç, tahmini FPS performansını anında hesapla.">
 
     <script type="application/ld+json">
     {
@@ -77,8 +28,8 @@
         "@type": "WebApplication",
         "name": "FPS Lab",
         "alternateName": ["FPSLab", "fps-lab"],
-        "url": "https://sdfsgedsfhstjhfghfda.github.io/fps-lab/",
-        "description": "Donanım, oyun ve grafik ayarlarına göre tahmini FPS hesaplayan araç.",
+        "url": "https://singularityx228.github.io/fps-lab/",
+        "description": "Donanım, oyun ve grafik ayarlarına göre tahmini FPS, darboğaz ve sıcaklık hesaplayan araç.",
         "applicationCategory": "UtilitiesApplication",
         "inLanguage": "tr",
         "offers": {
@@ -89,69 +40,41 @@
     }
     </script>
 
-    <link
-        rel="icon"
-        href="favicon.svg"
-        type="image/svg+xml"
-    >
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link
-        rel="apple-touch-icon"
-        href="favicon.svg"
-    >
-
-    <link
-        rel="stylesheet"
-        href="style.css?v=5"
-    >
-
-    <link
-        rel="stylesheet"
-        href="auth.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="search.css"
-    >
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="auth.css?v=6">
+    <link rel="stylesheet" href="search.css?v=6">
 </head>
 
-<body class="auth-locked">
+<body>
 
-    <div
-        id="auth-gate"
-        class="auth-gate"
-    >
-
+    <!-- =========================
+         OPTIONAL AUTH MODAL
+    ========================== -->
+    <div id="auth-gate" class="auth-gate" hidden role="dialog" aria-modal="true" aria-labelledby="auth-title">
         <div class="auth-card">
+            <button type="button" id="auth-close" class="auth-close" aria-label="Kapat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
 
-            <div class="badge">
-                FPS LAB ACCOUNT
-            </div>
+            <div class="badge badge-subtle">FPS LAB HESAP</div>
+            <h2 id="auth-title">Giriş yap</h2>
+            <p id="auth-subtitle">Kullanıcı adın ve şifrenle devam et.</p>
 
-            <h2 id="auth-title">
-                Giriş yap
-            </h2>
-
-            <p id="auth-subtitle">
-                FPS Lab’e devam etmek için hesabınla giriş yap.
-            </p>
-
-            <div
-                id="auth-setup"
-                class="auth-setup"
-                hidden
-            >
-                <code>url</code> ve <code>anonKey</code> değerlerini
-                <code>js/supabase-config.js</code> dosyasına yaz.
+            <div id="auth-setup" class="auth-setup" hidden>
+                Supabase bağlantısı şu an yapılandırılmamış veya çevrimdışı.
+                Hesaplayıcıyı giriş yapmadan kullanmaya devam edebilirsin.
             </div>
 
             <form id="auth-form">
-
-                <label for="auth-username">
-                    KULLANICI ADI
-                </label>
-
+                <label for="auth-username">KULLANICI ADI</label>
                 <input
                     id="auth-username"
                     type="text"
@@ -159,1070 +82,618 @@
                     minlength="3"
                     maxlength="20"
                     pattern="[A-Za-z0-9_]+"
+                    placeholder="ornek_kullanici"
                     required
                 >
 
                 <div id="auth-password-wrap">
-
-                    <label for="auth-password">
-                        ŞİFRE
-                    </label>
-
+                    <label for="auth-password">ŞİFRE</label>
                     <input
                         id="auth-password"
                         type="password"
                         autocomplete="current-password"
                         minlength="8"
+                        placeholder="••••••••"
                     >
-
                 </div>
 
-                <div
-                    id="auth-generated-wrap"
-                    hidden
-                >
-
-                    <label>
-                        RASTGELE ŞİFREN
-                    </label>
-
+                <div id="auth-generated-wrap" hidden>
+                    <label>OTOMATİK ÜRETİLEN ŞİFRE</label>
                     <div class="auth-generated">
-
                         <code id="auth-generated-password"></code>
-
-                        <button
-                            type="button"
-                            class="auth-toggle"
-                            id="auth-regenerate"
-                        >
-                            Yenile
-                        </button>
-
+                        <button type="button" class="auth-toggle" id="auth-regenerate">Yenile</button>
                     </div>
-
-                    <small class="auth-hint">
-                        Bu şifreyi bir yere kaydet. Bir daha gösterilmez.
-                    </small>
-
+                    <small class="auth-hint">Bu şifreyi güvenli bir yere kaydet. Kayıt sonrası tekrar gösterilmez.</small>
                 </div>
 
                 <div class="auth-actions">
-
-                    <button
-                        type="submit"
-                        class="auth-submit"
-                        id="auth-submit"
-                    >
-                        Giriş yap
-                    </button>
-
-                    <button
-                        type="button"
-                        class="auth-toggle"
-                        id="auth-toggle-mode"
-                    >
-                        Hesabın yok mu? Kayıt ol
-                    </button>
-
+                    <button type="submit" class="auth-submit" id="auth-submit">Giriş yap</button>
+                    <button type="button" class="auth-toggle" id="auth-toggle-mode">Hesabın yok mu? Kayıt ol</button>
                 </div>
 
-                <div
-                    id="auth-message"
-                    class="auth-message"
-                ></div>
-
+                <div id="auth-message" class="auth-message" role="status"></div>
             </form>
-
         </div>
-
     </div>
 
     <!-- =========================
-         HEADER
+         NAVBAR
     ========================== -->
-
     <header class="navbar">
+        <a href="#top" class="logo" aria-label="FPS Lab Ana Sayfa">
+            <img class="logo-icon" src="logo.svg" alt="">
+            <span>FPS<strong>LAB</strong></span>
+            <span class="logo-version">v2.0</span>
+        </a>
 
-        <div class="logo-block">
-            <div class="logo">
-                <img
-                    class="logo-icon"
-                    src="logo.svg"
-                    alt=""
-                >
-                FPS<span>LAB</span>
-            </div>
+        <nav class="nav-links" aria-label="Ana menü">
+            <a href="#calculator">Hesaplayıcı</a>
+            <a href="#features">Özellikler</a>
+            <a href="#download">İndir</a>
+            <a href="#about">Hakkında</a>
+        </nav>
+
+        <div class="nav-actions">
             <a
-                class="helpers-credit"
-                href="https://github.com/Bnhasan01software"
+                href="https://singularityx228.github.io/geri-bildirim-sitesi/"
+                class="nav-btn nav-btn-ghost"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                yardım edenler:https://github.com/Bnhasan01software
-            </a>
-        </div>
-
-        <nav>
-            <a href="#calculator">FPS Calculator</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
-
-            <a
-                href="https://github.com/Bnhasan01software"
-                target="_blank"
-                class="credit-link"
-            >
-                Yardımı geçenler
+                Geri Bildirim
             </a>
 
-            <a
-                href="https://sdfsgedsfhstjhfghfda.github.io/geri-bildirim-sitesi/"
-                class="feedback-button"
-                target="_blank"
-            >
-                GERİ BİLDİRİM
-            </a>
+            <button type="button" id="auth-open" class="nav-btn nav-btn-primary">
+                Giriş Yap
+            </button>
 
-            <div
-                id="auth-account"
-                class="auth-account"
-                hidden
-            >
-                <span
-                    id="auth-user-email"
-                    class="auth-user"
-                ></span>
-
-                <button
-                    type="button"
-                    class="auth-logout"
-                    id="auth-logout"
-                >
-                    ÇIKIŞ
-                </button>
+            <div id="auth-account" class="auth-account" hidden>
+                <span id="auth-user-email" class="auth-user"></span>
+                <button type="button" class="nav-btn nav-btn-ghost" id="auth-logout">Çıkış</button>
             </div>
-        </nav>
-
+        </div>
     </header>
 
+    <!-- =========================
+         QUICK SEARCH BAR
+    ========================== -->
     <div class="hardware-search">
-
         <div class="hardware-search-inner">
-
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+            </svg>
             <input
                 id="hardware-search-input"
                 type="search"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="istediğiniz ekran kartı, işlemci ve oyunları arayın"
+                placeholder="Ekran kartı, işlemci veya oyun ara... (örn: RTX 5070, 7800X3D, Cyberpunk)"
+                aria-label="Donanım veya oyun ara"
             >
-
-            <div
-                id="hardware-search-results"
-                class="hardware-search-results"
-                hidden
-            ></div>
-
+            <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+            <div id="hardware-search-results" class="hardware-search-results" hidden></div>
         </div>
-
     </div>
-
 
     <!-- =========================
          HERO
     ========================== -->
-
-    <section class="hero">
-
+    <section id="top" class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-content">
-
             <div class="badge">
-                ⚡ PC PERFORMANCE CALCULATOR
+                <span class="pulse-dot" aria-hidden="true"></span>
+                PC &amp; LAPTOP PERFORMANS MOTORU
             </div>
 
             <h1>
-                YOUR HARDWARE.<br>
-                <span>YOUR FPS.</span>
+                Donanımını Seç.<br>
+                <span>Gerçek FPS Potansiyelini Gör.</span>
             </h1>
 
-            <p>
-                Donanımını, oyununu ve grafik ayarlarını seç.
-                FPS Lab sisteminin tahmini oyun performansını hesaplasın.
+            <p class="hero-subtitle">
+                GPU, CPU, RAM, çözünürlük, Ray Tracing, Upscaling ve Frame Generation ayarlarını
+                anlık olarak birleştirin. Darboğaz ve termal risk analizini saniyeler içinde görün.
             </p>
 
-            <a
-                href="#calculator"
-                class="hero-button"
-            >
-                FPS HESAPLAYICIYA BAŞLA
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         CALCULATOR
-    ========================== -->
-
-    <main id="calculator">
-
-        <section class="calculator-section">
-
-            <div class="section-title">
-
-                <div class="badge">
-                    PERFORMANCE ENGINE
-                </div>
-
-                <h2>
-                    FPS CALCULATOR
-                </h2>
-
-                <p>
-                    Sistemini oluştur ve tahmini performansını hesapla.
-                </p>
-
+            <div class="hero-cta">
+                <a href="#calculator" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    Hesaplamaya Başla
+                </a>
+                <a href="#download" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Windows Uygulaması (.exe)
+                </a>
             </div>
 
+            <div class="hero-stats" aria-label="Veritabanı özeti">
+                <div class="hero-stat">
+                    <strong id="stat-gpu-count">58</strong>
+                    <span>Ekran Kartı</span>
+                </div>
+                <div class="hero-stat-divider" aria-hidden="true"></div>
+                <div class="hero-stat">
+                    <strong id="stat-cpu-count">39</strong>
+                    <span>İşlemci</span>
+                </div>
+                <div class="hero-stat-divider" aria-hidden="true"></div>
+                <div class="hero-stat">
+                    <strong id="stat-game-count">83</strong>
+                    <span>Oyun</span>
+                </div>
+                <div class="hero-stat-divider" aria-hidden="true"></div>
+                <div class="hero-stat">
+                    <strong>Anlık</strong>
+                    <span>Termal Analiz</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+         CALCULATOR STUDIO
+    ========================== -->
+    <main id="calculator">
+        <section class="calculator-section">
+            <div class="section-title">
+                <div class="badge badge-subtle">PERFORMANS STÜDYOSU</div>
+                <h2>FPS &amp; Darboğaz Hesaplayıcı</h2>
+                <p>Herhangi bir ayarı değiştirdiğinizde sonuçlar anlık olarak güncellenir.</p>
+            </div>
 
             <div class="calculator">
 
-                <!-- LEFT SIDE -->
-
+                <!-- LEFT: CONFIGURATION PANEL -->
                 <div class="settings-panel">
-
-                    <h3>
-                        SYSTEM CONFIGURATION
-                    </h3>
-
-                    <!-- PLATFORM -->
-
-                    <div class="input-group">
-
-                        <label for="platform">
-                            PLATFORM
-                        </label>
-
-                        <select id="platform">
-
-                            <option value="desktop">
-                                Masaüstü
-                            </option>
-
-                            <option value="laptop">
-                                Laptop
-                            </option>
-
-                        </select>
-
+                    <div class="panel-header">
+                        <h3>Sistem Yapılandırması</h3>
+                        <button type="button" id="resetButton" class="chip-button" title="Varsayılan ayarlara dön">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                                <path d="M3 3v5h5"/>
+                            </svg>
+                            Sıfırla
+                        </button>
                     </div>
 
-                    <!-- LAPTOP WATTAGE (Gizli, sadece laptop seçilince görünür) -->
+                    <div class="config-group">
+                        <div class="config-group-label">01 · Platform &amp; Donanım</div>
 
-                    <div class="input-group" id="laptop-wattage-group" hidden>
-
-                        <label>
-                            LAPTOP WATTAGE
-                        </label>
-
-                        <div class="wattage-row">
-
-                            <div class="wattage-item">
-
-                                <label for="gpu-watt">
-                                    GPU Watt
-                                </label>
-
-                                <select id="gpu-watt">
-
-                                    <option value="20">20W</option>
-                                    <option value="25">25W</option>
-                                    <option value="30">30W</option>
-                                    <option value="35">35W</option>
-                                    <option value="40">40W</option>
-                                    <option value="45">45W</option>
-                                    <option value="50">50W</option>
-                                    <option value="55">55W</option>
-                                    <option value="60">60W</option>
-                                    <option value="65">65W</option>
-                                    <option value="70">70W</option>
-                                    <option value="75">75W</option>
-                                    <option value="80">80W</option>
-                                    <option value="85">85W</option>
-                                    <option value="90">90W</option>
-                                    <option value="95">95W</option>
-                                    <option value="100">100W</option>
-                                    <option value="105">105W</option>
-                                    <option value="110">110W</option>
-                                    <option value="115">115W</option>
-                                    <option value="120">120W</option>
-                                    <option value="125">125W</option>
-                                    <option value="130">130W</option>
-                                    <option value="135">135W</option>
-                                    <option value="140">140W</option>
-                                    <option value="145">145W</option>
-                                    <option value="150">150W</option>
-                                    <option value="155">155W</option>
-                                    <option value="160">160W</option>
-                                    <option value="165">165W</option>
-                                    <option value="170">170W</option>
-                                    <option value="175">175W</option>
-
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="platform">Platform</label>
+                                <select id="platform">
+                                    <option value="desktop">Masaüstü (Desktop)</option>
+                                    <option value="laptop">Dizüstü (Laptop)</option>
                                 </select>
-
                             </div>
 
-                            <div class="wattage-item">
-
-                                <label for="cpu-watt">
-                                    CPU Watt
-                                </label>
-
-                                <select id="cpu-watt">
-
-                                    <option value="20">20W</option>
-                                    <option value="25">25W</option>
-                                    <option value="30">30W</option>
-                                    <option value="35">35W</option>
-                                    <option value="40">40W</option>
-                                    <option value="45">45W</option>
-                                    <option value="50">50W</option>
-                                    <option value="55">55W</option>
-                                    <option value="60">60W</option>
-                                    <option value="65">65W</option>
-                                    <option value="70">70W</option>
-                                    <option value="75">75W</option>
-                                    <option value="80">80W</option>
-                                    <option value="85">85W</option>
-                                    <option value="90">90W</option>
-                                    <option value="95">95W</option>
-                                    <option value="100">100W</option>
-
+                            <div class="input-group">
+                                <label for="ram">Sistem Belleği (RAM)</label>
+                                <select id="ram">
+                                    <option value="8">8 GB</option>
+                                    <option value="16">16 GB</option>
+                                    <option value="32" selected>32 GB</option>
+                                    <option value="64">64 GB</option>
                                 </select>
-
                             </div>
-
                         </div>
 
-                    </div>
-
-                    <!-- TEMPERATURE (Otomatik tahmin, sadece okuma amaçlı bilgi) -->
-
-                    <div class="input-group" id="temperature-info-group">
-
-                        <label>
-                            TAHMİNİ SICAKLIK (°C)
-                        </label>
-
-                        <div class="temperature-info-row">
-
-                            <div class="temperature-info-item">
-
-                                <span class="temp-label">GPU:</span>
-                                <span class="temp-value" id="gpu-temp-display">--°C</span>
-                                <span class="temp-status" id="gpu-temp-status">--</span>
-
+                        <div class="wattage-panel" id="laptop-wattage-group" hidden>
+                            <div class="wattage-panel-title">Laptop Güç Limitleri (TGP / TDP)</div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="gpu-watt">GPU Gücü (W)</label>
+                                    <select id="gpu-watt">
+                                        <option value="35">35W</option>
+                                        <option value="45">45W</option>
+                                        <option value="55">55W</option>
+                                        <option value="65">65W</option>
+                                        <option value="75">75W</option>
+                                        <option value="85">85W</option>
+                                        <option value="95">95W</option>
+                                        <option value="100" selected>100W</option>
+                                        <option value="115">115W</option>
+                                        <option value="125">125W</option>
+                                        <option value="140">140W</option>
+                                        <option value="150">150W</option>
+                                        <option value="165">165W</option>
+                                        <option value="175">175W</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="cpu-watt">CPU Gücü (W)</label>
+                                    <select id="cpu-watt">
+                                        <option value="20">20W</option>
+                                        <option value="28">28W</option>
+                                        <option value="35">35W</option>
+                                        <option value="45" selected>45W</option>
+                                        <option value="55">55W</option>
+                                        <option value="65">65W</option>
+                                        <option value="75">75W</option>
+                                        <option value="85">85W</option>
+                                        <option value="100">100W</option>
+                                    </select>
+                                </div>
                             </div>
-
-                            <div class="temperature-info-item">
-
-                                <span class="temp-label">CPU:</span>
-                                <span class="temp-value" id="cpu-temp-display">--°C</span>
-                                <span class="temp-status" id="cpu-temp-status">--</span>
-
-                            </div>
-
                         </div>
 
-                        <small class="thermal-disclaimer">
-                            * Sıcaklık değerleri donanım, güç ve iş yüküne göre tahmini değerlerdir. Gerçek sıcaklıklar soğutma, ortam sıcaklığı ve laptop/PC tasarımına göre değişebilir.
-                        </small>
+                        <div class="input-group">
+                            <label for="game">Oyun</label>
+                            <select id="game"></select>
+                        </div>
 
+                        <div class="input-group">
+                            <label for="gpu">Ekran Kartı (GPU)</label>
+                            <select id="gpu"></select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="cpu">İşlemci (CPU)</label>
+                            <select id="cpu"></select>
+                        </div>
                     </div>
 
+                    <div class="config-group">
+                        <div class="config-group-label">02 · Görüntü &amp; Grafik Ayarları</div>
 
-                    <!-- GAME -->
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="resolution">Çözünürlük</label>
+                                <select id="resolution">
+                                    <option value="1080">1920 × 1080 (FHD)</option>
+                                    <option value="1440" selected>2560 × 1440 (2K QHD)</option>
+                                    <option value="1600">2560 × 1600 (QHD+)</option>
+                                    <option value="2160">3840 × 2160 (4K UHD)</option>
+                                </select>
+                            </div>
 
-                    <div class="input-group">
+                            <div class="input-group">
+                                <label for="quality">Grafik Kalitesi</label>
+                                <select id="quality">
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high" selected>High</option>
+                                    <option value="ultra">Ultra</option>
+                                </select>
+                            </div>
+                        </div>
 
-                        <label for="game">
-                            OYUN
-                        </label>
+                        <div class="input-row input-row-3">
+                            <div class="input-group">
+                                <label for="rt">Ray Tracing</label>
+                                <select id="rt">
+                                    <option value="off" selected>Kapalı</option>
+                                    <option value="on">Açık</option>
+                                </select>
+                            </div>
 
-                        <select id="game">
-                        </select>
+                            <div class="input-group">
+                                <label for="upscaler">Upscaling</label>
+                                <select id="upscaler">
+                                    <option value="native">Native</option>
+                                    <option value="quality" selected>Quality</option>
+                                    <option value="balanced">Balanced</option>
+                                    <option value="performance">Performance</option>
+                                </select>
+                            </div>
 
+                            <div class="input-group">
+                                <label for="fg">Frame Gen</label>
+                                <select id="fg">
+                                    <option value="off" selected>Kapalı</option>
+                                    <option value="2x">2X</option>
+                                    <option value="3x">3X</option>
+                                    <option value="4x">4X</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
-
-                    <!-- GPU -->
-
-                    <div class="input-group">
-
-                        <label for="gpu">
-                            EKRAN KARTI
-                        </label>
-
-                        <select id="gpu">
-                        </select>
-
-                    </div>
-
-
-                    <!-- CPU -->
-
-                    <div class="input-group">
-
-                        <label for="cpu">
-                            İŞLEMCİ
-                        </label>
-
-                        <select id="cpu">
-                        </select>
-
-                    </div>
-
-
-                    <!-- RAM -->
-
-                    <div class="input-group">
-
-                        <label for="ram">
-                            RAM
-                        </label>
-
-                        <select id="ram">
-
-                            <option value="8">
-                                8 GB
-                            </option>
-
-                            <option value="16">
-                                16 GB
-                            </option>
-
-                            <option value="32" selected>
-                                32 GB
-                            </option>
-
-                            <option value="64">
-                                64 GB
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- RESOLUTION -->
-
-                    <div class="input-group">
-
-                        <label for="resolution">
-                            ÇÖZÜNÜRLÜK
-                        </label>
-
-                        <select id="resolution">
-
-                            <option value="1080">
-                                1920 × 1080 • FHD
-                            </option>
-
-                            <option value="1440" selected>
-                                2560 × 1440 • 2K / QHD
-                            </option>
-
-                            <option value="1600">
-                                2560 × 1600 • QHD+
-                            </option>
-
-                            <option value="2160">
-                                3840 × 2160 • 4K
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- QUALITY -->
-
-                    <div class="input-group">
-
-                        <label for="quality">
-                            GRAFİK KALİTESİ
-                        </label>
-
-                        <select id="quality">
-
-                            <option value="low">
-                                Low
-                            </option>
-
-                            <option value="medium">
-                                Medium
-                            </option>
-
-                            <option value="high" selected>
-                                High
-                            </option>
-
-                            <option value="ultra">
-                                Ultra
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- RAY TRACING -->
-
-                    <div class="input-group">
-
-                        <label for="rt">
-                            RAY TRACING
-                        </label>
-
-                        <select id="rt">
-
-                            <option value="off" selected>
-                                Kapalı
-                            </option>
-
-                            <option value="on">
-                                Açık
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- UPSCALER -->
-
-                    <div class="input-group">
-
-                        <label for="upscaler">
-                            UPSCALING
-                        </label>
-
-                        <select id="upscaler">
-
-                            <option value="native">
-                                Native
-                            </option>
-
-                            <option value="quality" selected>
-                                Quality
-                            </option>
-
-                            <option value="balanced">
-                                Balanced
-                            </option>
-
-                            <option value="performance">
-                                Performance
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- FRAME GENERATION -->
-
-                    <div class="input-group">
-
-                        <label for="fg">
-                            FRAME GENERATION
-                        </label>
-
-                        <select id="fg">
-
-                            <option value="off" selected>
-                                Kapalı
-                            </option>
-
-                            <option value="2x">
-                                2X
-                            </option>
-
-                            <option value="3x">
-                                3X
-                            </option>
-
-                            <option value="4x">
-                                4X
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <button
-                        class="calculate-button"
-                        id="calculateButton"
-                    >
-                        ⚡ FPS HESAPLA
+                    <button type="button" class="calculate-button" id="calculateButton">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                        Performansı Yeniden Hesapla
                     </button>
-
                 </div>
 
-
-                <!-- RIGHT SIDE -->
-
-                <div class="results-panel">
-
+                <!-- RIGHT: LIVE TELEMETRY PANEL -->
+                <div class="results-panel" id="resultsPanel">
                     <div class="result-header">
-
-                        <div>
-
-                            <span>
-                                ESTIMATED PERFORMANCE
-                            </span>
-
-                            <h3 id="resultGame">
-                                Cyberpunk 2077
-                            </h3>
-
+                        <div class="result-title-block">
+                            <span class="result-eyebrow">PERFORMANS TELEMETRİSİ</span>
+                            <h3 id="resultGame">Cyberpunk 2077</h3>
+                            <p id="resultSpecs" class="result-specs">1440p QHD · High · RT Kapalı · 32 GB RAM</p>
                         </div>
-
-                        <div class="status">
-                            ESTIMATED
-                        </div>
-
+                        <div class="status" id="resultStatusBadge">ESTIMATED MODEL</div>
                     </div>
 
-
-                    <div class="main-fps">
-
-                        <div
-                            class="fps-number"
-                            id="fpsValue"
-                        >
-                            0
+                    <!-- HERO FPS GAUGE -->
+                    <div class="main-fps good">
+                        <div class="gauge-wrap">
+                            <svg class="fps-gauge-svg" viewBox="0 0 200 112" aria-hidden="true">
+                                <path
+                                    class="fps-gauge-track"
+                                    d="M 20 100 A 80 80 0 0 1 180 100"
+                                    fill="none"
+                                    stroke-width="11"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    id="fpsGaugeFill"
+                                    class="fps-gauge-fill"
+                                    d="M 20 100 A 80 80 0 0 1 180 100"
+                                    fill="none"
+                                    stroke-width="11"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="251.33"
+                                    stroke-dashoffset="125"
+                                />
+                            </svg>
+                            <div class="gauge-center">
+                                <div class="fps-number good" id="fpsValue">0</div>
+                                <div class="fps-label" id="fpsLabelText">ORTALAMA FPS</div>
+                            </div>
                         </div>
 
-                        <div class="fps-label">
-                            AVERAGE FPS
+                        <div class="fps-meta-row">
+                            <span class="fps-tier-badge good" id="fpsTierBadge">AKICI</span>
+                            <span class="fps-range-chip">Aralık: <strong id="fpsRange">0 – 0 FPS</strong></span>
                         </div>
-
-                        <div
-                            class="fps-range"
-                            id="fpsRange"
-                        >
-                            0 - 0 FPS
-                        </div>
-
                     </div>
 
-
-                    <!-- LOW FPS -->
-
+                    <!-- 3 STAT CARDS -->
                     <div class="stats-grid">
-
                         <div class="stat-card">
-
-                            <span>
-                                1% LOW
-                            </span>
-
-                            <strong id="lowFps">
-                                0
-                            </strong>
-
-                            <small>
-                                FPS
-                            </small>
-
+                            <span class="stat-label">1% LOW</span>
+                            <strong class="stat-value" id="lowFps">0</strong>
+                            <small class="stat-unit">FPS</small>
                         </div>
-
-
                         <div class="stat-card">
-
-                            <span>
-                                0.1% LOW
-                            </span>
-
-                            <strong id="zeroLow">
-                                0
-                            </strong>
-
-                            <small>
-                                FPS
-                            </small>
-
+                            <span class="stat-label">0.1% LOW</span>
+                            <strong class="stat-value" id="zeroLow">0</strong>
+                            <small class="stat-unit">FPS</small>
                         </div>
-
-
                         <div class="stat-card">
-
-                            <span>
-                                RENDER FPS
-                            </span>
-
-                            <strong id="renderFps">
-                                0
-                            </strong>
-
-                            <small>
-                                FPS
-                            </small>
-
+                            <span class="stat-label">RENDER FPS</span>
+                            <strong class="stat-value" id="renderFps">0</strong>
+                            <small class="stat-unit">FG ÖNCESİ</small>
                         </div>
-
                     </div>
 
-
-                    <!-- HARDWARE -->
-
-                    <div class="hardware-info">
-
-                        <div class="hardware-item">
-
-                            <span>
-                                GPU
-                            </span>
-
-                            <strong id="gpuResult">
-                                -
-                            </strong>
-
+                    <!-- BOTTLENECK ANALYZER -->
+                    <div class="telemetry-card">
+                        <div class="telemetry-header">
+                            <span>DONANIM &amp; DARBOĞAZ ANALİZİ</span>
+                            <span class="bottleneck-value balanced" id="bottleneck">DENGELİ</span>
                         </div>
 
-
-                        <div class="hardware-item">
-
-                            <span>
-                                CPU
-                            </span>
-
-                            <strong id="cpuResult">
-                                -
-                            </strong>
-
+                        <div class="hw-pairs">
+                            <div class="hw-pair">
+                                <span class="hw-label">GPU</span>
+                                <strong class="hw-name" id="gpuResult">-</strong>
+                            </div>
+                            <div class="hw-pair">
+                                <span class="hw-label">CPU</span>
+                                <strong class="hw-name" id="cpuResult">-</strong>
+                            </div>
                         </div>
 
-
-                        <div class="hardware-item">
-
-                            <span>
-                                LIMIT
-                            </span>
-
-                            <strong id="bottleneck">
-                                -
-                            </strong>
-
+                        <div class="balance-bar-labels">
+                            <span id="gpuShareLabel">GPU %50</span>
+                            <span id="cpuShareLabel">CPU %50</span>
                         </div>
-
-                        <div class="hardware-item">
-
-                            <span>
-                                GPU TEMP
-                            </span>
-
-                            <strong id="gpuTempResult">
-                                -
-                            </strong>
-
+                        <div class="balance-bar" aria-hidden="true">
+                            <div id="gpuShareBar" class="balance-bar-gpu" style="width: 50%"></div>
+                            <div id="cpuShareBar" class="balance-bar-cpu" style="width: 50%"></div>
                         </div>
-
-                        <div class="hardware-item">
-
-                            <span>
-                                CPU TEMP
-                            </span>
-
-                            <strong id="cpuTempResult">
-                                -
-                            </strong>
-
-                        </div>
-
+                        <p class="telemetry-note" id="bottleneckNote">Ekran kartı ve işlemci dengeli çalışıyor.</p>
                     </div>
 
                     <!-- THERMAL ANALYSIS -->
-
-                    <div class="thermal-analysis-section">
-
-                        <div class="thermal-header">
-
-                            <span>
-                                THERMAL ANALYSIS
-                            </span>
-
-                            <div class="thermal-status" id="thermalStatus">
-                                GOOD
-                            </div>
-
+                    <div class="telemetry-card">
+                        <div class="telemetry-header">
+                            <span>TAHMİNİ TERMAL ANALİZ</span>
+                            <span class="thermal-status" id="thermalStatus">İYİ</span>
                         </div>
 
                         <div class="thermal-grid">
-
-                            <div class="thermal-card">
-
-                                <span>
-                                    CPU TEMPERATURE
-                                </span>
-
-                                <strong id="cpuTemperature">
-                                    --
-                                </strong>
-
-                                <div class="thermal-status-badge" id="cpuThermalStatus">
-                                    --
+                            <div class="thermal-item">
+                                <div class="thermal-item-top">
+                                    <span>GPU Sıcaklık</span>
+                                    <span class="thermal-pill" id="gpuThermalStatus">--</span>
                                 </div>
-
+                                <strong class="thermal-temp" id="gpuTemperature">--°C</strong>
+                                <div class="progress-track">
+                                    <div id="gpuTempBar" class="progress-fill" style="width: 60%"></div>
+                                </div>
+                                <div class="throttle-line">Throttle Riski: <strong id="gpuThrottleRisk">--</strong></div>
                             </div>
 
-                            <div class="thermal-card">
-
-                                <span>
-                                    GPU TEMPERATURE
-                                </span>
-
-                                <strong id="gpuTemperature">
-                                    --
-                                </strong>
-
-                                <div class="thermal-status-badge" id="gpuThermalStatus">
-                                    --
+                            <div class="thermal-item">
+                                <div class="thermal-item-top">
+                                    <span>CPU Sıcaklık</span>
+                                    <span class="thermal-pill" id="cpuThermalStatus">--</span>
                                 </div>
-
+                                <strong class="thermal-temp" id="cpuTemperature">--°C</strong>
+                                <div class="progress-track">
+                                    <div id="cpuTempBar" class="progress-fill" style="width: 55%"></div>
+                                </div>
+                                <div class="throttle-line">Throttle Riski: <strong id="cpuThrottleRisk">--</strong></div>
                             </div>
-
                         </div>
 
-                        <div class="thermal-risks">
-
-                            <div class="thermal-risk-item">
-
-                                <span>
-                                    CPU Throttle Risk:
-                                </span>
-
-                                <strong id="cpuThrottleRisk">
-                                    --
-                                </strong>
-
-                            </div>
-
-                            <div class="thermal-risk-item">
-
-                                <span>
-                                    GPU Throttle Risk:
-                                </span>
-
-                                <strong id="gpuThrottleRisk">
-                                    --
-                                </strong>
-
-                            </div>
-
-                        </div>
-
-                        <small class="thermal-notice">
-                            * Sıcaklık değerleri donanım, güç ve iş yüküne göre tahmini değerlerdir. Gerçek sıcaklıklar soğutma, ortam sıcaklığı ve laptop/PC tasarımına göre değişebilir.
-                        </small>
-
+                        <p class="telemetry-note">
+                            * Sıcaklık değerleri güç tüketimi, platform soğutması ve iş yüküne göre tahmini olarak hesaplanır.
+                        </p>
                     </div>
 
+                    <!-- QUICK SHARE -->
+                    <div class="result-footer-actions">
+                        <button type="button" id="copyConfigButton" class="btn-outline-sm">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            Sonucu Kopyala
+                        </button>
+                    </div>
                 </div>
-
             </div>
-
         </section>
-
 
         <!-- =========================
              FEATURES
         ========================== -->
-
-        <section
-            id="features"
-            class="features-section"
-        >
-
+        <section id="features" class="features-section">
             <div class="section-title">
-
-                <div class="badge">
-                    FPS LAB ENGINE
-                </div>
-
-                <h2>
-                    WHAT WE ANALYZE
-                </h2>
-
+                <div class="badge badge-subtle">FPS LAB MOTORU</div>
+                <h2>Neleri Analiz Ediyoruz?</h2>
+                <p>Gerçek oyun senaryolarına göre optimize edilmiş 4 temel analiz katmanı.</p>
             </div>
-
 
             <div class="features">
-
-                <div class="feature-card">
-
+                <article class="feature-card">
                     <div class="feature-icon">
-                        🎮
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="6" width="20" height="12" rx="4"/>
+                            <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+                        </svg>
                     </div>
+                    <h3>Oyun Veritabanı</h3>
+                    <p>80’den fazla güncel ve klasik oyun için ayrı ayrı optimizasyon katsayıları.</p>
+                </article>
 
-                    <h3>
-                        GAME DATABASE
-                    </h3>
-
-                    <p>
-                        Farklı oyun motorları ve oyun türleri
-                        için performans verileri.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-card">
-
+                <article class="feature-card">
                     <div class="feature-icon">
-                        🖥️
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
                     </div>
+                    <h3>GPU &amp; CPU Dengesi</h3>
+                    <p>NVIDIA, AMD ve Intel kartlarda laptop watt limitleri dahil darboğaz hesabı.</p>
+                </article>
 
-                    <h3>
-                        GPU PERFORMANCE
-                    </h3>
-
-                    <p>
-                        NVIDIA, AMD ve Intel ekran kartları
-                        için performans karşılaştırmaları.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-card">
-
+                <article class="feature-card">
                     <div class="feature-icon">
-                        🧠
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"/>
+                        </svg>
                     </div>
+                    <h3>Termal Risk Modeli</h3>
+                    <p>Yük altındaki tahmini CPU/GPU sıcaklıkları ve thermal throttling analizi.</p>
+                </article>
 
-                    <h3>
-                        CPU IMPACT
-                    </h3>
-
-                    <p>
-                        İşlemci performansının oyun FPS'i
-                        üzerindeki etkisini hesaba katar.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-card">
-
+                <article class="feature-card">
                     <div class="feature-icon">
-                        ⚙️
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                        </svg>
                     </div>
-
-                    <h3>
-                        GRAPHICS SETTINGS
-                    </h3>
-
-                    <p>
-                        Çözünürlük, RT, DLSS, FSR ve
-                        Frame Generation gibi ayarlar.
-                    </p>
-
-                </div>
-
+                    <h3>Modern Grafik Ayarları</h3>
+                    <p>Çözünürlük, Ray Tracing, DLSS/FSR Upscaling ve Frame Gen (2x/3x/4x).</p>
+                </article>
             </div>
-
         </section>
-
 
         <!-- =========================
              WINDOWS DOWNLOAD SECTION
         ========================== -->
-
         <section id="download" class="download-section">
-
             <div class="download-card">
-
-                <div class="download-badge">
-                    WINDOWS APP
-                </div>
-
-                <h2>
-                    sitenin çalışan windows exe kurulumu
-                </h2>
-
+                <div class="download-badge">WINDOWS MASAÜSTÜ · v1.0.0</div>
+                <h2>Sitenin Çalışan Windows Exe Kurulumu</h2>
                 <p class="download-subtext">
-                    FPS Lab masaüstü uygulamasını ve tüm dosyalarını indirin.
+                    FPS Lab’i tarayıcıya ihtiyaç duymadan masaüstü uygulaması olarak kullanın.
+                    GitHub Releases üzerinden doğrudan ve güvenli şekilde indirebilirsiniz.
                 </p>
 
                 <div class="download-btn-container">
-                    <a href="https://github.com/sdfsgedsfhstjhfghfda/fps-lab/releases/download/v1.0.0/FPSlab.zip" download="FPSlab.zip" class="download-button" id="downloadWinBtn">
-                        <span class="btn-icon">⬇️</span>
-                        <span>dowload fow windows</span>
+                    <a
+                        href="https://github.com/singularityx228/fps-lab/releases/download/v1.0.0/FPSlab.zip"
+                        download="FPSlab.zip"
+                        class="btn btn-primary btn-download"
+                        id="downloadWinBtn"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download for Windows
                     </a>
                 </div>
 
                 <div class="download-notice">
-                    <div class="notice-icon">⚠️</div>
                     <div class="notice-text">
-                        dosyayı indirdikten sonra 'fps-lab.exe' uygulamasına dosya içerisinden <span class="notice-path">C:\FPSlab\fps-lab-main (2)\fps-lab-main\out\fps-lab-win32-x64</span> bu adresle ulaşabilirsiniz
+                        Dosyayı indirdikten ve çıkardıktan sonra <strong>fps-lab.exe</strong> uygulamasına aşağıdaki klasör yolundan ulaşabilirsiniz:
+                        <div class="notice-path-row">
+                            <code class="notice-path">C:\FPSlab\fps-lab-main (2)\fps-lab-main\out\fps-lab-win32-x64</code>
+                            <button type="button" id="copyPathButton" class="chip-button">Yolu Kopyala</button>
+                        </div>
                     </div>
                 </div>
-
             </div>
-
         </section>
-
     </main>
 
     <!-- =========================
          FOOTER
     ========================== -->
-
     <footer id="about">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img class="logo-icon" src="logo.svg" alt="">
+                    <span>FPS<strong>LAB</strong></span>
+                </div>
+                <p>PC ve laptop oyun performansı tahmin, darboğaz ve termal analiz platformu.</p>
+            </div>
 
-        <div class="logo">
-            <img
-                class="logo-icon"
-                src="logo.svg"
-                alt=""
-            >
-            FPS<span>LAB</span>
+            <div class="footer-links">
+                <a href="#calculator">Hesaplayıcı</a>
+                <a href="#features">Özellikler</a>
+                <a href="#download">Windows İndir</a>
+                <a href="https://github.com/singularityx228/fps-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://singularityx228.github.io/geri-bildirim-sitesi/" target="_blank" rel="noopener noreferrer">Geri Bildirim</a>
+                <a href="https://github.com/Bnhasan01software" target="_blank" rel="noopener noreferrer">Katkıda Bulunan</a>
+            </div>
         </div>
 
-        <p>
-            PC performance estimation platform.
-        </p>
-
-        <span>
-            © 2026 FPS Lab
-        </span>
-
+        <div class="footer-bottom">
+            <span>© 2026 FPS Lab · Açık kaynak performans aracı</span>
+            <span>Katkı: <a href="https://github.com/Bnhasan01software" target="_blank" rel="noopener noreferrer">Bnhasan01software</a></span>
+        </div>
     </footer>
 
-
     <!-- DATABASE -->
-
     <script src="data/gpus.js"></script>
     <script src="data/cpus.js"></script>
     <script src="data/games.js"></script>
     <script src="data/benchmarks.js"></script>
 
     <!-- ENGINE -->
+    <script src="js/calculator.js?v=6"></script>
+    <script src="js/filters.js?v=6"></script>
+    <script src="js/ui.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
+    <script src="js/search.js?v=6"></script>
 
-    <script src="js/calculator.js"></script>
-    <script src="js/filters.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/search.js"></script>
-
+    <!-- OPTIONAL AUTH -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js"></script>
-    <script src="js/auth.js"></script>
+    <script src="js/supabase-config.js?v=6"></script>
+    <script src="js/auth.js?v=6"></script>
 
 </body>
 

@@ -1,70 +1,60 @@
 function populateSelect(elementId, database) {
-
-    const select =
-        document.getElementById(elementId);
-
+    const select = document.getElementById(elementId);
     if (!select) {
-
-        console.error(
-            `Element bulunamadı: ${elementId}`
-        );
-
+        console.error(`Element bulunamadı: ${elementId}`);
         return;
     }
 
-
     select.innerHTML = "";
-
+    const fragment = document.createDocumentFragment();
 
     database.forEach(item => {
-
-        const option =
-            document.createElement("option");
-
+        const option = document.createElement("option");
         option.value = item.id;
-
         option.textContent = item.name;
-
-        select.appendChild(option);
-
+        fragment.appendChild(option);
     });
 
+    select.appendChild(fragment);
 }
 
+function setDefaultSelectValue(elementId, value) {
+    const select = document.getElementById(elementId);
+    if (!select) {
+        return;
+    }
+    if (Array.from(select.options).some(opt => opt.value === value)) {
+        select.value = value;
+    }
+}
+
+function updateDatabaseStats() {
+    const gpuCountEl = document.getElementById("stat-gpu-count");
+    const cpuCountEl = document.getElementById("stat-cpu-count");
+    const gameCountEl = document.getElementById("stat-game-count");
+
+    if (gpuCountEl && typeof GPU_DATABASE !== "undefined") {
+        gpuCountEl.textContent = String(GPU_DATABASE.length);
+    }
+    if (cpuCountEl && typeof CPU_DATABASE !== "undefined") {
+        cpuCountEl.textContent = String(CPU_DATABASE.length);
+    }
+    if (gameCountEl && typeof GAME_DATABASE !== "undefined") {
+        gameCountEl.textContent = String(GAME_DATABASE.length);
+    }
+}
 
 function initializeFilters() {
+    populateSelect("game", GAME_DATABASE);
+    populateSelect("gpu", GPU_DATABASE);
+    populateSelect("cpu", CPU_DATABASE);
 
-    populateSelect(
-        "game",
-        GAME_DATABASE
-    );
+    setDefaultSelectValue("game", "cyberpunk2077");
+    setDefaultSelectValue("gpu", "rtx5070");
+    setDefaultSelectValue("cpu", "r9_8945hx");
 
-    populateSelect(
-        "gpu",
-        GPU_DATABASE
-    );
+    setDefaultSelectValue("gpu-watt", "100");
+    setDefaultSelectValue("cpu-watt", "45");
 
-    populateSelect(
-        "cpu",
-        CPU_DATABASE
-    );
-
-
-    document.getElementById(
-        "game"
-    ).value =
-        "cyberpunk2077";
-
-
-    document.getElementById(
-        "gpu"
-    ).value =
-        "rtx5070";
-
-
-    document.getElementById(
-        "cpu"
-    ).value =
-        "r9_8945hx";
-
+    updateDatabaseStats();
 }

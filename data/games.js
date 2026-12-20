@@ -169,12 +169,6 @@ const GAME_DATABASE = [
     },
 
     {
-        id: "hogwarts",
-        name: "Hogwarts Legacy",
-        optimization_score: 1.0
-    },
-
-    {
         id: "the_last_of_us",
         name: "The Last of Us Part I",
         optimization_score: 0.96
