@@ -1,501 +1,98 @@
+// Oyun Veritabanı — 1440p High Native referans (GPU=100 [RTX 3070], CPU=100 [i5-14400F])
+// gpuBase: GPU'nun bu oyunda 1440p High Native verdiği FPS
+// cpuBase: CPU'nun bu oyunda besleyebildiği maksimum FPS
+// rtWeight: Ray Tracing ağırlığı (0 = yok/hafif, 1.0 = ağır, 1.35 = Path Tracing)
+// vramDemand: 1440p High tahmini VRAM ihtiyacı (GB)
+
 const GAME_DATABASE = [
-
-    {
-        id: "cyberpunk2077",
-        name: "Cyberpunk 2077",
-        optimization_score: 0.95
-    },
-
-    {
-        id: "reddead2",
-        name: "Red Dead Redemption 2",
-        optimization_score: 0.88
-    },
-
-    {
-        id: "gta5",
-        name: "Grand Theft Auto V",
-        optimization_score: 1.05
-    },
-
-    {
-        id: "gtavi",
-        name: "Grand Theft Auto VI",
-        optimization_score: 0.85
-    },
-
-    {
-        id: "rdr",
-        name: "Red Dead Redemption",
-        optimization_score: 1.15
-    },
-
-    {
-        id: "resident_evil_4",
-        name: "Resident Evil 4",
-        optimization_score: 1.2
-    },
-
-    {
-        id: "resident_evil_7",
-        name: "Resident Evil 7",
-        optimization_score: 1.25
-    },
-
-    {
-        id: "resident_evil_village",
-        name: "Resident Evil Village",
-        optimization_score: 1.1
-    },
-
-    {
-        id: "resident_evil_9",
-        name: "Resident Evil Requiem",
-        optimization_score: 0.9
-    },
-
-    {
-        id: "hogwarts_legacy",
-        name: "Hogwarts Legacy",
-        optimization_score: 1.0
-    },
-
-    {
-        id: "elden_ring",
-        name: "Elden Ring",
-        optimization_score: 1.12
-    },
-
-    {
-        id: "elden_ring_nightreign",
-        name: "Elden Ring Nightreign",
-        optimization_score: 0.98
-    },
-
-    {
-        id: "black_myth_wukong",
-        name: "Black Myth: Wukong",
-        optimization_score: 0.92
-    },
-
-    {
-        id: "god_of_war",
-        name: "God of War",
-        optimization_score: 1.08
-    },
-
-    {
-        id: "god_of_war_ragnarok",
-        name: "God of War Ragnarök",
-        optimization_score: 0.95
-    },
-
-    {
-        id: "spiderman_remastered",
-        name: "Marvel's Spider-Man Remastered",
-        optimization_score: 1.05
-    },
-
-    {
-        id: "spiderman_miles",
-        name: "Marvel's Spider-Man: Miles Morales",
-        optimization_score: 1.1
-    },
-
-    {
-        id: "spiderman2",
-        name: "Marvel's Spider-Man 2",
-        optimization_score: 0.98
-    },
-
-    {
-        id: "horizon_zero_dawn",
-        name: "Horizon Zero Dawn",
-        optimization_score: 1.02
-    },
-
-    {
-        id: "horizon_forbidden_west",
-        name: "Horizon Forbidden West",
-        optimization_score: 0.97
-    },
-
-    {
-        id: "forza_horizon_5",
-        name: "Forza Horizon 5",
-        optimization_score: 1.18
-    },
-
-    {
-        id: "forza_horizon_4",
-        name: "Forza Horizon 4",
-        optimization_score: 1.22
-    },
-
-    {
-        id: "assassins_creed_valhalla",
-        name: "Assassin's Creed Valhalla",
-        optimization_score: 0.99
-    },
-
-    {
-        id: "assassins_creed_shadows",
-        name: "Assassin's Creed Shadows",
-        optimization_score: 0.91
-    },
-
-    {
-        id: "far_cry_6",
-        name: "Far Cry 6",
-        optimization_score: 1.03
-    },
-
-    {
-        id: "dying_light_2",
-        name: "Dying Light 2",
-        optimization_score: 1.01
-    },
-
-    {
-        id: "alan_wake_2",
-        name: "Alan Wake 2",
-        optimization_score: 0.93
-    },
-
-    {
-        id: "starfield",
-        name: "Starfield",
-        optimization_score: 1.04
-    },
-
-    {
-        id: "the_last_of_us",
-        name: "The Last of Us Part I",
-        optimization_score: 0.96
-    },
-
-    {
-        id: "last_of_us_2",
-        name: "The Last of Us Part II Remastered",
-        optimization_score: 0.94
-    },
-
-    {
-        id: "fortnite",
-        name: "Fortnite",
-        optimization_score: 1.35
-    },
-
-    {
-        id: "valorant",
-        name: "VALORANT",
-        optimization_score: 1.4
-    },
-
-    {
-        id: "cs2",
-        name: "Counter-Strike 2",
-        optimization_score: 1.38
-    },
-
-    {
-        id: "minecraft",
-        name: "Minecraft Java Edition",
-        optimization_score: 1.3
-    },
-
-    {
-        id: "warzone",
-        name: "Call of Duty: Warzone",
-        optimization_score: 1.08
-    },
-
-    {
-        id: "modern_warfare_3",
-        name: "Call of Duty: Modern Warfare III",
-        optimization_score: 1.02
-    },
-
-    {
-        id: "black_ops_6",
-        name: "Call of Duty: Black Ops 6",
-        optimization_score: 1.0
-    },
-
-    {
-        id: "battlefield_2042",
-        name: "Battlefield 2042",
-        optimization_score: 0.96
-    },
-
-    {
-        id: "battlefield_6",
-        name: "Battlefield 6",
-        optimization_score: 1.07
-    },
-
-    {
-        id: "rainbow_six",
-        name: "Rainbow Six Siege",
-        optimization_score: 1.25
-    },
-
-    {
-        id: "pubg",
-        name: "PUBG: Battlegrounds",
-        optimization_score: 1.06
-    },
-
-    {
-        id: "apex",
-        name: "Apex Legends",
-        optimization_score: 1.15
-    },
-
-    {
-        id: "overwatch2",
-        name: "Overwatch 2",
-        optimization_score: 1.2
-    },
-
-    {
-        id: "destiny2",
-        name: "Destiny 2",
-        optimization_score: 1.12
-    },
-
-    {
-        id: "monster_hunter_wilds",
-        name: "Monster Hunter Wilds",
-        optimization_score: 0.99
-    },
-
-    {
-        id: "dragon_age_veilguard",
-        name: "Dragon Age: The Veilguard",
-        optimization_score: 0.97
-    },
-
-    {
-        id: "baldurs_gate_3",
-        name: "Baldur's Gate 3",
-        optimization_score: 1.01
-    },
-
-    {
-        id: "diablo4",
-        name: "Diablo IV",
-        optimization_score: 1.19
-    },
-
-    {
-        id: "assassins_creed_mirage",
-        name: "Assassin's Creed Mirage",
-        optimization_score: 1.04
-    },
-
-    {
-        id: "resident_evil_2",
-        name: "Resident Evil 2",
-        optimization_score: 1.28
-    },
-
-    {
-        id: "resident_evil_3",
-        name: "Resident Evil 3",
-        optimization_score: 1.26
-    },
-
-    {
-        id: "days_gone",
-        name: "Days Gone",
-        optimization_score: 1.03
-    },
-
-    {
-        id: "death_stranding",
-        name: "Death Stranding",
-        optimization_score: 0.97
-    },
-
-    {
-        id: "death_stranding_2",
-        name: "Death Stranding 2",
-        optimization_score: 0.95
-    },
-
-    {
-        id: "half_life_2",
-        name: "Half-Life 2",
-        optimization_score: 1.4
-    },
-
-    {
-        id: "hitman_blood_money",
-        name: "Hitman: Blood Money",
-        optimization_score: 1.25
-    },
-
-    {
-        id: "witcher_1",
-        name: "The Witcher 1",
-        optimization_score: 1.15
-    },
-
-    {
-        id: "bioshock",
-        name: "BioShock",
-        optimization_score: 1.2
-    },
-
-    {
-        id: "cod4_modern_warfare",
-        name: "Call of Duty 4: Modern Warfare",
-        optimization_score: 1.3
-    },
-
-    {
-        id: "left_4_dead",
-        name: "Left 4 Dead",
-        optimization_score: 1.25
-    },
-
-    {
-        id: "resident_evil_5",
-        name: "Resident Evil 5",
-        optimization_score: 1.18
-    },
-
-    {
-        id: "witcher_2",
-        name: "The Witcher 2",
-        optimization_score: 1.05
-    },
-
-    {
-        id: "skyrim",
-        name: "Skyrim",
-        optimization_score: 1.22
-    },
-
-    {
-        id: "resident_evil_6",
-        name: "Resident Evil 6",
-        optimization_score: 1.15
-    },
-
-    {
-        id: "beyond_two_souls",
-        name: "Beyond: Two Souls",
-        optimization_score: 0.95
-    },
-
-    {
-        id: "payday_2",
-        name: "Payday 2",
-        optimization_score: 1.1
-    },
-
-    {
-        id: "outlast",
-        name: "Outlast",
-        optimization_score: 1.2
-    },
-
-    {
-        id: "days_to_die",
-        name: "7 Days to Die",
-        optimization_score: 0.95
-    },
-
-    {
-        id: "walking_dead_season_2",
-        name: "The Walking Dead: Season Two",
-        optimization_score: 1.3
-    },
-
-    {
-        id: "dying_light",
-        name: "Dying Light",
-        optimization_score: 1.08
-    },
-
-    {
-        id: "witcher_3",
-        name: "The Witcher 3: Wild Hunt",
-        optimization_score: 0.95
-    },
-
-    {
-        id: "uncharted_4",
-        name: "Uncharted 4: A Thief's End",
-        optimization_score: 0.98
-    },
-
-    {
-        id: "watch_dogs_2",
-        name: "Watch Dogs 2",
-        optimization_score: 0.97
-    },
-
-    {
-        id: "cod_wwii",
-        name: "Call of Duty: WWII",
-        optimization_score: 1.12
-    },
-
-    {
-        id: "detroit_become_human",
-        name: "Detroit: Become Human",
-        optimization_score: 0.92
-    },
-
-    {
-        id: "green_hell",
-        name: "Green Hell",
-        optimization_score: 0.94
-    },
-
-    {
-        id: "resident_evil_resistance",
-        name: "Resident Evil Resistance",
-        optimization_score: 1.05
-    },
-
-    {
-        id: "minecraft_dungeons",
-        name: "Minecraft Dungeons",
-        optimization_score: 1.35
-    },
-
-    {
-        id: "ghost_of_tsushima",
-        name: "Ghost of Tsushima",
-        optimization_score: 0.96
-    },
-
-    {
-        id: "escape_backrooms",
-        name: "Escape the Backrooms",
-        optimization_score: 1.0
-    },
-
-    {
-        id: "way_of_hunter",
-        name: "Way of the Hunter",
-        optimization_score: 0.88
-    },
-
-    {
-        id: "silent_hill_2",
-        name: "Silent Hill 2",
-        optimization_score: 0.98
-    },
-
-    {
-        id: "pragmata",
-        name: "Pragmata",
-        optimization_score: 0.85
-    }
-
+    // Ağır AAA / Güncel
+    { id: "cyberpunk2077", name: "Cyberpunk 2077", gpuBase: 64, cpuBase: 145, rtWeight: 1.35, vramDemand: 8.5, genre: "AAA" },
+    { id: "reddead2", name: "Red Dead Redemption 2", gpuBase: 68, cpuBase: 140, rtWeight: 0.0, vramDemand: 7.0, genre: "Open World" },
+    { id: "gta5", name: "Grand Theft Auto V", gpuBase: 118, cpuBase: 165, rtWeight: 0.45, vramDemand: 5.5, genre: "Open World" },
+    { id: "gtavi", name: "Grand Theft Auto VI (Tahmini)", gpuBase: 52, cpuBase: 110, rtWeight: 1.15, vramDemand: 10.0, genre: "Open World" },
+    { id: "rdr", name: "Red Dead Redemption", gpuBase: 135, cpuBase: 190, rtWeight: 0.0, vramDemand: 4.5, genre: "Open World" },
+    { id: "alan_wake_2", name: "Alan Wake 2", gpuBase: 48, cpuBase: 120, rtWeight: 1.40, vramDemand: 9.5, genre: "AAA" },
+    { id: "black_myth_wukong", name: "Black Myth: Wukong", gpuBase: 56, cpuBase: 130, rtWeight: 1.25, vramDemand: 8.5, genre: "AAA" },
+    { id: "starfield", name: "Starfield", gpuBase: 58, cpuBase: 108, rtWeight: 0.0, vramDemand: 8.0, genre: "Open World" },
+    { id: "hogwarts_legacy", name: "Hogwarts Legacy", gpuBase: 66, cpuBase: 120, rtWeight: 1.05, vramDemand: 9.0, genre: "Open World" },
+    { id: "elden_ring", name: "Elden Ring", gpuBase: 86, cpuBase: 130, rtWeight: 0.70, vramDemand: 6.5, genre: "AAA" },
+    { id: "elden_ring_nightreign", name: "Elden Ring Nightreign", gpuBase: 80, cpuBase: 128, rtWeight: 0.70, vramDemand: 7.0, genre: "AAA" },
+    { id: "god_of_war", name: "God of War", gpuBase: 88, cpuBase: 160, rtWeight: 0.0, vramDemand: 6.5, genre: "AAA" },
+    { id: "god_of_war_ragnarok", name: "God of War Ragnarök", gpuBase: 82, cpuBase: 155, rtWeight: 0.0, vramDemand: 7.5, genre: "AAA" },
+    { id: "spiderman_remastered", name: "Marvel's Spider-Man Remastered", gpuBase: 92, cpuBase: 138, rtWeight: 0.95, vramDemand: 7.5, genre: "Open World" },
+    { id: "spiderman_miles", name: "Marvel's Spider-Man: Miles Morales", gpuBase: 90, cpuBase: 136, rtWeight: 0.95, vramDemand: 7.5, genre: "Open World" },
+    { id: "spiderman2", name: "Marvel's Spider-Man 2", gpuBase: 72, cpuBase: 122, rtWeight: 1.15, vramDemand: 9.5, genre: "Open World" },
+    { id: "horizon_zero_dawn", name: "Horizon Zero Dawn", gpuBase: 88, cpuBase: 152, rtWeight: 0.0, vramDemand: 6.5, genre: "Open World" },
+    { id: "horizon_forbidden_west", name: "Horizon Forbidden West", gpuBase: 74, cpuBase: 138, rtWeight: 0.0, vramDemand: 8.5, genre: "Open World" },
+    { id: "forza_horizon_5", name: "Forza Horizon 5", gpuBase: 108, cpuBase: 175, rtWeight: 0.55, vramDemand: 7.0, genre: "Racing" },
+    { id: "forza_horizon_4", name: "Forza Horizon 4", gpuBase: 145, cpuBase: 215, rtWeight: 0.0, vramDemand: 5.0, genre: "Racing" },
+    { id: "assassins_creed_valhalla", name: "Assassin's Creed Valhalla", gpuBase: 78, cpuBase: 138, rtWeight: 0.0, vramDemand: 7.0, genre: "Open World" },
+    { id: "assassins_creed_mirage", name: "Assassin's Creed Mirage", gpuBase: 92, cpuBase: 150, rtWeight: 0.0, vramDemand: 7.0, genre: "Open World" },
+    { id: "assassins_creed_shadows", name: "Assassin's Creed Shadows", gpuBase: 58, cpuBase: 125, rtWeight: 1.05, vramDemand: 8.5, genre: "Open World" },
+    { id: "far_cry_6", name: "Far Cry 6", gpuBase: 92, cpuBase: 130, rtWeight: 0.65, vramDemand: 7.5, genre: "Open World" },
+    { id: "dying_light_2", name: "Dying Light 2", gpuBase: 74, cpuBase: 132, rtWeight: 1.05, vramDemand: 7.5, genre: "Open World" },
+    { id: "the_last_of_us", name: "The Last of Us Part I", gpuBase: 64, cpuBase: 118, rtWeight: 0.0, vramDemand: 9.5, genre: "AAA" },
+    { id: "last_of_us_2", name: "The Last of Us Part II Remastered", gpuBase: 70, cpuBase: 130, rtWeight: 0.0, vramDemand: 9.0, genre: "AAA" },
+    { id: "monster_hunter_wilds", name: "Monster Hunter Wilds", gpuBase: 56, cpuBase: 105, rtWeight: 0.85, vramDemand: 9.0, genre: "AAA" },
+    { id: "dragon_age_veilguard", name: "Dragon Age: The Veilguard", gpuBase: 68, cpuBase: 132, rtWeight: 0.90, vramDemand: 8.0, genre: "AAA" },
+    { id: "baldurs_gate_3", name: "Baldur's Gate 3", gpuBase: 96, cpuBase: 115, rtWeight: 0.0, vramDemand: 7.0, genre: "RPG" },
+    { id: "diablo4", name: "Diablo IV", gpuBase: 126, cpuBase: 185, rtWeight: 0.80, vramDemand: 8.0, genre: "RPG" },
+    { id: "witcher_3", name: "The Witcher 3: Wild Hunt", gpuBase: 86, cpuBase: 145, rtWeight: 1.25, vramDemand: 7.5, genre: "RPG" },
+    { id: "ghost_of_tsushima", name: "Ghost of Tsushima", gpuBase: 82, cpuBase: 152, rtWeight: 0.0, vramDemand: 7.5, genre: "Open World" },
+    { id: "silent_hill_2", name: "Silent Hill 2 Remake", gpuBase: 54, cpuBase: 125, rtWeight: 0.95, vramDemand: 8.5, genre: "Horror" },
+    { id: "pragmata", name: "Pragmata", gpuBase: 62, cpuBase: 135, rtWeight: 1.0, vramDemand: 8.5, genre: "AAA" },
+    { id: "uncharted_4", name: "Uncharted 4: A Thief's End", gpuBase: 92, cpuBase: 165, rtWeight: 0.0, vramDemand: 7.0, genre: "AAA" },
+    { id: "days_gone", name: "Days Gone", gpuBase: 102, cpuBase: 155, rtWeight: 0.0, vramDemand: 6.5, genre: "Open World" },
+    { id: "death_stranding", name: "Death Stranding", gpuBase: 118, cpuBase: 175, rtWeight: 0.0, vramDemand: 6.5, genre: "Open World" },
+    { id: "death_stranding_2", name: "Death Stranding 2", gpuBase: 76, cpuBase: 145, rtWeight: 0.65, vramDemand: 8.5, genre: "Open World" },
+    { id: "watch_dogs_2", name: "Watch Dogs 2", gpuBase: 84, cpuBase: 122, rtWeight: 0.0, vramDemand: 6.0, genre: "Open World" },
+    { id: "detroit_become_human", name: "Detroit: Become Human", gpuBase: 96, cpuBase: 148, rtWeight: 0.0, vramDemand: 6.5, genre: "AAA" },
+    { id: "beyond_two_souls", name: "Beyond: Two Souls", gpuBase: 128, cpuBase: 185, rtWeight: 0.0, vramDemand: 4.5, genre: "AAA" },
+
+    // Rekabetçi / Esports (CPU Ağırlıklı, Yüksek FPS)
+    { id: "valorant", name: "VALORANT", gpuBase: 340, cpuBase: 380, rtWeight: 0.0, vramDemand: 3.5, genre: "Esports" },
+    { id: "cs2", name: "Counter-Strike 2", gpuBase: 245, cpuBase: 290, rtWeight: 0.0, vramDemand: 5.0, genre: "Esports" },
+    { id: "fortnite", name: "Fortnite", gpuBase: 138, cpuBase: 195, rtWeight: 0.95, vramDemand: 6.0, genre: "Esports" },
+    { id: "rainbow_six", name: "Rainbow Six Siege", gpuBase: 240, cpuBase: 285, rtWeight: 0.0, vramDemand: 5.0, genre: "Esports" },
+    { id: "overwatch2", name: "Overwatch 2", gpuBase: 215, cpuBase: 255, rtWeight: 0.0, vramDemand: 4.5, genre: "Esports" },
+    { id: "apex", name: "Apex Legends", gpuBase: 172, cpuBase: 210, rtWeight: 0.0, vramDemand: 5.5, genre: "Esports" },
+    { id: "pubg", name: "PUBG: Battlegrounds", gpuBase: 138, cpuBase: 162, rtWeight: 0.0, vramDemand: 6.0, genre: "Esports" },
+    { id: "warzone", name: "Call of Duty: Warzone", gpuBase: 112, cpuBase: 142, rtWeight: 0.0, vramDemand: 8.5, genre: "Esports" },
+    { id: "modern_warfare_3", name: "Call of Duty: Modern Warfare III", gpuBase: 128, cpuBase: 160, rtWeight: 0.0, vramDemand: 7.5, genre: "FPS" },
+    { id: "black_ops_6", name: "Call of Duty: Black Ops 6", gpuBase: 118, cpuBase: 150, rtWeight: 0.0, vramDemand: 8.0, genre: "FPS" },
+    { id: "battlefield_2042", name: "Battlefield 2042", gpuBase: 98, cpuBase: 122, rtWeight: 0.70, vramDemand: 7.5, genre: "FPS" },
+    { id: "battlefield_6", name: "Battlefield 6", gpuBase: 96, cpuBase: 130, rtWeight: 0.80, vramDemand: 8.5, genre: "FPS" },
+    { id: "destiny2", name: "Destiny 2", gpuBase: 152, cpuBase: 185, rtWeight: 0.0, vramDemand: 5.5, genre: "FPS" },
+    { id: "cod_wwii", name: "Call of Duty: WWII", gpuBase: 148, cpuBase: 195, rtWeight: 0.0, vramDemand: 5.5, genre: "FPS" },
+    { id: "cod4_modern_warfare", name: "Call of Duty 4: Modern Warfare", gpuBase: 320, cpuBase: 340, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+
+    // Resident Evil Serisi
+    { id: "resident_evil_2", name: "Resident Evil 2", gpuBase: 132, cpuBase: 195, rtWeight: 0.75, vramDemand: 6.5, genre: "Horror" },
+    { id: "resident_evil_3", name: "Resident Evil 3", gpuBase: 130, cpuBase: 195, rtWeight: 0.75, vramDemand: 6.5, genre: "Horror" },
+    { id: "resident_evil_4", name: "Resident Evil 4 Remake", gpuBase: 102, cpuBase: 165, rtWeight: 0.85, vramDemand: 8.0, genre: "Horror" },
+    { id: "resident_evil_5", name: "Resident Evil 5", gpuBase: 260, cpuBase: 290, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+    { id: "resident_evil_6", name: "Resident Evil 6", gpuBase: 230, cpuBase: 260, rtWeight: 0.0, vramDemand: 2.5, genre: "Classic" },
+    { id: "resident_evil_7", name: "Resident Evil 7", gpuBase: 145, cpuBase: 210, rtWeight: 0.70, vramDemand: 6.0, genre: "Horror" },
+    { id: "resident_evil_village", name: "Resident Evil Village", gpuBase: 136, cpuBase: 195, rtWeight: 0.80, vramDemand: 7.5, genre: "Horror" },
+    { id: "resident_evil_9", name: "Resident Evil Requiem", gpuBase: 74, cpuBase: 145, rtWeight: 1.0, vramDemand: 8.5, genre: "Horror" },
+    { id: "resident_evil_resistance", name: "Resident Evil Resistance", gpuBase: 122, cpuBase: 175, rtWeight: 0.0, vramDemand: 5.5, genre: "Horror" },
+
+    // Hayatta Kalma / Indie / Klasikler
+    { id: "minecraft", name: "Minecraft Java Edition", gpuBase: 220, cpuBase: 230, rtWeight: 0.0, vramDemand: 3.5, genre: "Sandbox" },
+    { id: "minecraft_dungeons", name: "Minecraft Dungeons", gpuBase: 195, cpuBase: 230, rtWeight: 0.0, vramDemand: 3.5, genre: "Indie" },
+    { id: "green_hell", name: "Green Hell", gpuBase: 86, cpuBase: 135, rtWeight: 0.0, vramDemand: 5.5, genre: "Survival" },
+    { id: "days_to_die", name: "7 Days to Die", gpuBase: 82, cpuBase: 108, rtWeight: 0.0, vramDemand: 7.0, genre: "Survival" },
+    { id: "escape_backrooms", name: "Escape the Backrooms", gpuBase: 112, cpuBase: 165, rtWeight: 0.0, vramDemand: 5.0, genre: "Horror" },
+    { id: "way_of_hunter", name: "Way of the Hunter", gpuBase: 74, cpuBase: 128, rtWeight: 0.0, vramDemand: 7.0, genre: "Sim" },
+    { id: "dying_light", name: "Dying Light", gpuBase: 136, cpuBase: 175, rtWeight: 0.0, vramDemand: 4.5, genre: "Survival" },
+    { id: "outlast", name: "Outlast", gpuBase: 215, cpuBase: 260, rtWeight: 0.0, vramDemand: 2.5, genre: "Horror" },
+    { id: "payday_2", name: "Payday 2", gpuBase: 165, cpuBase: 175, rtWeight: 0.0, vramDemand: 4.0, genre: "FPS" },
+    { id: "walking_dead_season_2", name: "The Walking Dead: Season Two", gpuBase: 235, cpuBase: 270, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+    { id: "half_life_2", name: "Half-Life 2", gpuBase: 360, cpuBase: 380, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+    { id: "hitman_blood_money", name: "Hitman: Blood Money", gpuBase: 260, cpuBase: 290, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+    { id: "witcher_1", name: "The Witcher 1", gpuBase: 195, cpuBase: 220, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+    { id: "witcher_2", name: "The Witcher 2", gpuBase: 128, cpuBase: 168, rtWeight: 0.0, vramDemand: 3.5, genre: "Classic" },
+    { id: "bioshock", name: "BioShock", gpuBase: 255, cpuBase: 280, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+    { id: "left_4_dead", name: "Left 4 Dead", gpuBase: 330, cpuBase: 350, rtWeight: 0.0, vramDemand: 2.0, genre: "Classic" },
+    { id: "skyrim", name: "Skyrim", gpuBase: 190, cpuBase: 185, rtWeight: 0.0, vramDemand: 4.0, genre: "RPG" }
 ];

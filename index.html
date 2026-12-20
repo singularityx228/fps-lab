@@ -46,9 +46,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=6">
-    <link rel="stylesheet" href="auth.css?v=6">
-    <link rel="stylesheet" href="search.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="auth.css?v=7">
+    <link rel="stylesheet" href="search.css?v=7">
 </head>
 
 <body>
@@ -123,7 +123,7 @@
         <a href="#top" class="logo" aria-label="FPS Lab Ana Sayfa">
             <img class="logo-icon" src="logo.svg" alt="">
             <span>FPS<strong>LAB</strong></span>
-            <span class="logo-version">v2.0</span>
+            <span class="logo-version">v3.0</span>
         </a>
 
         <nav class="nav-links" aria-label="Ana menü">
@@ -265,7 +265,7 @@
                     </div>
 
                     <div class="config-group">
-                        <div class="config-group-label">01 · Platform &amp; Donanım</div>
+                        <div class="config-group-label">01 · Platform, Donanım &amp; Sistem</div>
 
                         <div class="input-row">
                             <div class="input-group">
@@ -277,12 +277,13 @@
                             </div>
 
                             <div class="input-group">
-                                <label for="ram">Sistem Belleği (RAM)</label>
-                                <select id="ram">
-                                    <option value="8">8 GB</option>
-                                    <option value="16">16 GB</option>
-                                    <option value="32" selected>32 GB</option>
-                                    <option value="64">64 GB</option>
+                                <label for="cooling">Soğutma Tipi</label>
+                                <select id="cooling">
+                                    <option value="stock">Standart Hava</option>
+                                    <option value="tower" selected>Kule Tipi Hava</option>
+                                    <option value="aio">240/360mm Sıvı</option>
+                                    <option value="laptop_pad">Laptop Soğutucu Stand</option>
+                                    <option value="hot_room">Sıcak Ortam / Yetersiz</option>
                                 </select>
                             </div>
                         </div>
@@ -340,24 +341,58 @@
                             <label for="cpu">İşlemci (CPU)</label>
                             <select id="cpu"></select>
                         </div>
+
+                        <div class="input-row input-row-3">
+                            <div class="input-group">
+                                <label for="ram">RAM Kapasite</label>
+                                <select id="ram">
+                                    <option value="8">8 GB</option>
+                                    <option value="16">16 GB</option>
+                                    <option value="32" selected>32 GB</option>
+                                    <option value="64">64 GB</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="ram-type">RAM Tipi / Kanal</label>
+                                <select id="ram-type">
+                                    <option value="ddr4_single">DDR4 Tek Kanal</option>
+                                    <option value="ddr4_dual">DDR4 Çift Kanal</option>
+                                    <option value="ddr5_dual" selected>DDR5 Çift Kanal</option>
+                                    <option value="ddr5_xmp">DDR5 XMP/EXPO</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="bg-load">Arka Plan Yükü</label>
+                                <select id="bg-load">
+                                    <option value="clean">Temiz / Oyun</option>
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="heavy">Ağır (Yayın)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="config-group">
-                        <div class="config-group-label">02 · Görüntü &amp; Grafik Ayarları</div>
+                        <div class="config-group-label">02 · Ekran &amp; Temel Grafik Ayarları</div>
 
                         <div class="input-row">
                             <div class="input-group">
                                 <label for="resolution">Çözünürlük</label>
                                 <select id="resolution">
+                                    <option value="720">1280 × 720 (HD)</option>
                                     <option value="1080">1920 × 1080 (FHD)</option>
+                                    <option value="1080uw">2560 × 1080 (UW FHD)</option>
                                     <option value="1440" selected>2560 × 1440 (2K QHD)</option>
+                                    <option value="1440uw">3440 × 1440 (UW QHD)</option>
                                     <option value="1600">2560 × 1600 (QHD+)</option>
                                     <option value="2160">3840 × 2160 (4K UHD)</option>
                                 </select>
                             </div>
 
                             <div class="input-group">
-                                <label for="quality">Grafik Kalitesi</label>
+                                <label for="quality">Grafik Ön Ayarı</label>
                                 <select id="quality">
                                     <option value="low">Low</option>
                                     <option value="medium">Medium</option>
@@ -372,7 +407,9 @@
                                 <label for="rt">Ray Tracing</label>
                                 <select id="rt">
                                     <option value="off" selected>Kapalı</option>
-                                    <option value="on">Açık</option>
+                                    <option value="medium">RT Orta</option>
+                                    <option value="ultra">RT Ultra</option>
+                                    <option value="pathtracing">Path Tracing</option>
                                 </select>
                             </div>
 
@@ -380,9 +417,11 @@
                                 <label for="upscaler">Upscaling</label>
                                 <select id="upscaler">
                                     <option value="native">Native</option>
+                                    <option value="dlaa">DLAA / Native AA</option>
                                     <option value="quality" selected>Quality</option>
                                     <option value="balanced">Balanced</option>
                                     <option value="performance">Performance</option>
+                                    <option value="ultra_perf">Ultra Perf</option>
                                 </select>
                             </div>
 
@@ -396,7 +435,114 @@
                                 </select>
                             </div>
                         </div>
+
+                        <div class="input-row input-row-3">
+                            <div class="input-group">
+                                <label for="refresh-rate">Monitör Hz</label>
+                                <select id="refresh-rate">
+                                    <option value="60">60 Hz</option>
+                                    <option value="75">75 Hz</option>
+                                    <option value="120">120 Hz</option>
+                                    <option value="144" selected>144 Hz</option>
+                                    <option value="165">165 Hz</option>
+                                    <option value="240">240 Hz</option>
+                                    <option value="360">360 Hz</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="fps-cap">FPS Sınırı / V-Sync</label>
+                                <select id="fps-cap">
+                                    <option value="unlimited" selected>Sınırsız</option>
+                                    <option value="vsync">V-Sync (Hz)</option>
+                                    <option value="60">60 FPS</option>
+                                    <option value="120">120 FPS</option>
+                                    <option value="144">144 FPS</option>
+                                    <option value="165">165 FPS</option>
+                                    <option value="240">240 FPS</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="api">Grafik API</label>
+                                <select id="api">
+                                    <option value="dx12" selected>DirectX 12</option>
+                                    <option value="dx11">DirectX 11</option>
+                                    <option value="vulkan">Vulkan</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
+
+                    <details class="advanced-details">
+                        <summary>03 · Gelişmiş Grafik Ayarları (Gölgeler, Doku, FOV, AA, Kalabalık)</summary>
+                        <div class="advanced-body">
+                            <div class="input-row input-row-3">
+                                <div class="input-group">
+                                    <label for="shadows">Gölgeler</label>
+                                    <select id="shadows">
+                                        <option value="low">Düşük</option>
+                                        <option value="medium">Orta</option>
+                                        <option value="high" selected>Yüksek</option>
+                                        <option value="ultra">Ultra</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="textures">Doku (VRAM)</label>
+                                    <select id="textures">
+                                        <option value="low">Düşük</option>
+                                        <option value="medium">Orta</option>
+                                        <option value="high" selected>Yüksek</option>
+                                        <option value="ultra">Ultra</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="volumetrics">Sis / Işık</label>
+                                    <select id="volumetrics">
+                                        <option value="low">Düşük</option>
+                                        <option value="medium">Orta</option>
+                                        <option value="high" selected>Yüksek</option>
+                                        <option value="ultra">Ultra</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-row input-row-3">
+                                <div class="input-group">
+                                    <label for="aa">Kenar Yumuşatma</label>
+                                    <select id="aa">
+                                        <option value="off">Kapalı</option>
+                                        <option value="fxaa">FXAA / SMAA</option>
+                                        <option value="taa" selected>TAA</option>
+                                        <option value="msaa4x">MSAA 4x</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="crowd">Kalabalık / Çizim</label>
+                                    <select id="crowd">
+                                        <option value="low">Düşük</option>
+                                        <option value="medium">Orta</option>
+                                        <option value="high" selected>Yüksek</option>
+                                        <option value="ultra">Ultra</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="fov">FOV (Görüş Açısı)</label>
+                                    <select id="fov">
+                                        <option value="75">75°</option>
+                                        <option value="90" selected>90°</option>
+                                        <option value="103">103°</option>
+                                        <option value="110">110°</option>
+                                        <option value="120">120°</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
 
                     <button type="button" class="calculate-button" id="calculateButton">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -449,10 +595,11 @@
                             <span class="fps-tier-badge good" id="fpsTierBadge">AKICI</span>
                             <span class="fps-range-chip">Aralık: <strong id="fpsRange">0 – 0 FPS</strong></span>
                         </div>
+                        <div class="hz-chip" id="hzMatchBadge">144 Hz monitör uyumu</div>
                     </div>
 
-                    <!-- 3 STAT CARDS -->
-                    <div class="stats-grid">
+                    <!-- 4 STAT CARDS -->
+                    <div class="stats-grid stats-grid-4">
                         <div class="stat-card">
                             <span class="stat-label">1% LOW</span>
                             <strong class="stat-value" id="lowFps">0</strong>
@@ -468,12 +615,17 @@
                             <strong class="stat-value" id="renderFps">0</strong>
                             <small class="stat-unit">FG ÖNCESİ</small>
                         </div>
+                        <div class="stat-card">
+                            <span class="stat-label">GECİKME</span>
+                            <strong class="stat-value" id="latencyMs">0</strong>
+                            <small class="stat-unit">MS</small>
+                        </div>
                     </div>
 
                     <!-- BOTTLENECK ANALYZER -->
                     <div class="telemetry-card">
                         <div class="telemetry-header">
-                            <span>DONANIM &amp; DARBOĞAZ ANALİZİ</span>
+                            <span>DONANIM, KULLANIM &amp; DARBOĞAZ</span>
                             <span class="bottleneck-value balanced" id="bottleneck">DENGELİ</span>
                         </div>
 
@@ -488,15 +640,41 @@
                             </div>
                         </div>
 
-                        <div class="balance-bar-labels">
-                            <span id="gpuShareLabel">GPU %50</span>
-                            <span id="cpuShareLabel">CPU %50</span>
+                        <div class="util-rows">
+                            <div class="util-row">
+                                <div class="util-row-top">
+                                    <span id="gpuShareLabel">GPU Kullanım %0</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="gpuShareBar" class="progress-fill util-gpu" style="width: 50%"></div>
+                                </div>
+                            </div>
+
+                            <div class="util-row">
+                                <div class="util-row-top">
+                                    <span id="cpuShareLabel">CPU Kullanım %0</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="cpuShareBar" class="progress-fill util-cpu" style="width: 50%"></div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="balance-bar" aria-hidden="true">
-                            <div id="gpuShareBar" class="balance-bar-gpu" style="width: 50%"></div>
-                            <div id="cpuShareBar" class="balance-bar-cpu" style="width: 50%"></div>
-                        </div>
+
                         <p class="telemetry-note" id="bottleneckNote">Ekran kartı ve işlemci dengeli çalışıyor.</p>
+                    </div>
+
+                    <!-- VRAM MONITOR -->
+                    <div class="telemetry-card">
+                        <div class="telemetry-header">
+                            <span>TAHMİNİ VRAM KULLANIMI</span>
+                            <span class="vram-badge is-ok" id="vramBadge">YETERLİ</span>
+                        </div>
+                        <div class="util-row-top" style="margin-bottom: 6px;">
+                            <span id="vramUsageText" style="font-family: var(--font-mono); font-size: 12px; color: var(--text);">0 GB / 0 GB</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="vramUsageBar" class="progress-fill" style="width: 50%; background: #34d399;"></div>
+                        </div>
                     </div>
 
                     <!-- THERMAL ANALYSIS -->
@@ -678,17 +856,17 @@
     </footer>
 
     <!-- DATABASE -->
-    <script src="data/gpus.js"></script>
-    <script src="data/cpus.js"></script>
-    <script src="data/games.js"></script>
-    <script src="data/benchmarks.js"></script>
+    <script src="data/gpus.js?v=7"></script>
+    <script src="data/cpus.js?v=7"></script>
+    <script src="data/games.js?v=7"></script>
+    <script src="data/benchmarks.js?v=7"></script>
 
     <!-- ENGINE -->
-    <script src="js/calculator.js?v=6"></script>
-    <script src="js/filters.js?v=6"></script>
-    <script src="js/ui.js?v=6"></script>
-    <script src="js/app.js?v=6"></script>
-    <script src="js/search.js?v=6"></script>
+    <script src="js/calculator.js?v=7"></script>
+    <script src="js/filters.js?v=7"></script>
+    <script src="js/ui.js?v=7"></script>
+    <script src="js/app.js?v=7"></script>
+    <script src="js/search.js?v=7"></script>
 
     <!-- OPTIONAL AUTH -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

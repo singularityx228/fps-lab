@@ -1,17 +1,34 @@
 function getConfiguration() {
+    const val = (id, fallback) => {
+        const el = document.getElementById(id);
+        return el ? el.value : fallback;
+    };
+
     return {
-        platform: document.getElementById("platform").value,
-        game: document.getElementById("game").value,
-        gpu: document.getElementById("gpu").value,
-        cpu: document.getElementById("cpu").value,
-        gpuWatt: document.getElementById("gpu-watt").value,
-        cpuWatt: document.getElementById("cpu-watt").value,
-        ram: Number(document.getElementById("ram").value),
-        resolution: document.getElementById("resolution").value,
-        quality: document.getElementById("quality").value,
-        rt: document.getElementById("rt").value === "on",
-        upscaling: document.getElementById("upscaler").value,
-        frameGeneration: document.getElementById("fg").value
+        platform: val("platform", "desktop"),
+        game: val("game", "cyberpunk2077"),
+        gpu: val("gpu", "rtx5070"),
+        cpu: val("cpu", "r9_8945hx"),
+        gpuWatt: val("gpu-watt", "100"),
+        cpuWatt: val("cpu-watt", "45"),
+        ram: Number(val("ram", "32")),
+        ramType: val("ram-type", "ddr5_dual"),
+        bgLoad: val("bg-load", "normal"),
+        cooling: val("cooling", "tower"),
+        refreshRate: val("refresh-rate", "144"),
+        fpsCap: val("fps-cap", "unlimited"),
+        resolution: val("resolution", "1440"),
+        quality: val("quality", "high"),
+        shadows: val("shadows", "high"),
+        textures: val("textures", "high"),
+        volumetrics: val("volumetrics", "high"),
+        aa: val("aa", "taa"),
+        crowd: val("crowd", "high"),
+        fov: val("fov", "90"),
+        rt: val("rt", "off"),
+        upscaling: val("upscaler", "quality"),
+        frameGeneration: val("fg", "off"),
+        api: val("api", "dx12")
     };
 }
 
@@ -24,9 +41,7 @@ function runCalculator() {
 }
 
 function flashButtonLabel(button, tempText, durationMs) {
-    if (!button) {
-        return;
-    }
+    if (!button) return;
     const original = button.dataset.originalLabel || button.textContent;
     button.dataset.originalLabel = original;
     button.textContent = tempText;
@@ -52,6 +67,20 @@ async function copyText(text) {
     document.body.removeChild(temp);
 }
 
+function applyPresetToDetails(preset) {
+    const map = {
+        low: { shadows: "low", textures: "low", volumetrics: "low", aa: "off", crowd: "low" },
+        medium: { shadows: "medium", textures: "medium", volumetrics: "medium", aa: "fxaa", crowd: "medium" },
+        high: { shadows: "high", textures: "high", volumetrics: "high", aa: "taa", crowd: "high" },
+        ultra: { shadows: "ultra", textures: "ultra", volumetrics: "ultra", aa: "taa", crowd: "ultra" }
+    }[preset];
+    if (!map) return;
+    Object.keys(map).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.value = map[id];
+    });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     initializeFilters();
 
@@ -66,30 +95,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     syncPlatformVisibility();
 
-    // Tüm seçim alanlarında anlık canlı hesaplama
     const liveIds = [
-        "platform",
-        "game",
-        "gpu",
-        "cpu",
-        "gpu-watt",
-        "cpu-watt",
-        "ram",
-        "resolution",
-        "quality",
-        "rt",
-        "upscaler",
-        "fg"
+        "platform", "game", "gpu", "cpu", "gpu-watt", "cpu-watt",
+        "ram", "ram-type", "bg-load", "cooling", "refresh-rate", "fps-cap",
+        "resolution", "quality", "shadows", "textures", "volumetrics",
+        "aa", "crowd", "fov", "rt", "upscaler", "fg", "api"
     ];
 
     liveIds.forEach(function (id) {
         const el = document.getElementById(id);
-        if (!el) {
-            return;
-        }
+        if (!el) return;
         el.addEventListener("change", function () {
             if (id === "platform") {
                 syncPlatformVisibility();
+            } else if (id === "quality") {
+                applyPresetToDetails(el.value);
             }
             runCalculator();
         });
@@ -100,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
         calculateButton.addEventListener("click", function () {
             runCalculator();
             const resultsPanel = document.getElementById("resultsPanel");
-            if (resultsPanel && window.innerWidth <= 980) {
+            if (resultsPanel && window.innerWidth <= 1040) {
                 resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
             }
         });
@@ -109,13 +129,31 @@ document.addEventListener("DOMContentLoaded", function () {
     const resetButton = document.getElementById("resetButton");
     if (resetButton) {
         resetButton.addEventListener("click", function () {
-            document.getElementById("platform").value = "desktop";
-            document.getElementById("ram").value = "32";
-            document.getElementById("resolution").value = "1440";
-            document.getElementById("quality").value = "high";
-            document.getElementById("rt").value = "off";
-            document.getElementById("upscaler").value = "quality";
-            document.getElementById("fg").value = "off";
+            const defaults = {
+                platform: "desktop",
+                ram: "32",
+                "ram-type": "ddr5_dual",
+                "bg-load": "normal",
+                cooling: "tower",
+                "refresh-rate": "144",
+                "fps-cap": "unlimited",
+                resolution: "1440",
+                quality: "high",
+                shadows: "high",
+                textures: "high",
+                volumetrics: "high",
+                aa: "taa",
+                crowd: "high",
+                fov: "90",
+                rt: "off",
+                upscaler: "quality",
+                fg: "off",
+                api: "dx12"
+            };
+            Object.keys(defaults).forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.value = defaults[id];
+            });
             initializeFilters();
             syncPlatformVisibility();
             runCalculator();
@@ -127,9 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (copyConfigButton) {
         copyConfigButton.addEventListener("click", async function () {
             const text = typeof getLatestSummaryText === "function" ? getLatestSummaryText() : "";
-            if (!text) {
-                return;
-            }
+            if (!text) return;
             try {
                 await copyText(text);
                 flashButtonLabel(copyConfigButton, "Kopyalandı ✓", 1800);
@@ -154,6 +190,5 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Sayfa yüklendiğinde ilk hesaplama
     runCalculator();
 });

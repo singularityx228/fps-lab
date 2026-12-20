@@ -4,22 +4,14 @@ let latestResultSnapshot = null;
 
 function getPerformanceTier(fps, thresholds) {
     const [excellent, good, medium] = thresholds || [120, 60, 30];
-    if (fps >= excellent) {
-        return { cls: "excellent", label: "ULTRA AKICI" };
-    }
-    if (fps >= good) {
-        return { cls: "good", label: "AKICI" };
-    }
-    if (fps >= medium) {
-        return { cls: "medium", label: "OYNANABİLİR" };
-    }
+    if (fps >= excellent) return { cls: "excellent", label: "ULTRA AKICI" };
+    if (fps >= good) return { cls: "good", label: "AKICI" };
+    if (fps >= medium) return { cls: "medium", label: "OYNANABİLİR" };
     return { cls: "low", label: "DÜŞÜK FPS" };
 }
 
 function animateNumber(element, targetValue) {
-    if (!element) {
-        return;
-    }
+    if (!element) return;
     if (fpsAnimationFrame) {
         cancelAnimationFrame(fpsAnimationFrame);
         fpsAnimationFrame = null;
@@ -34,15 +26,14 @@ function animateNumber(element, targetValue) {
         return;
     }
 
-    const duration = 260;
+    const duration = 240;
     const startTime = performance.now();
 
     function step(now) {
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / duration);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(startValue + diff * eased);
-        element.textContent = String(current);
+        element.textContent = String(Math.round(startValue + diff * eased));
         if (progress < 1) {
             fpsAnimationFrame = requestAnimationFrame(step);
         } else {
@@ -56,45 +47,39 @@ function animateNumber(element, targetValue) {
 
 function setText(id, value) {
     const el = document.getElementById(id);
-    if (el) {
-        el.textContent = value;
-    }
+    if (el) el.textContent = value;
 }
 
 function updateStatCardTier(valueEl, fps, thresholds) {
-    if (!valueEl) {
-        return;
-    }
+    if (!valueEl) return;
     valueEl.textContent = String(fps);
     const card = valueEl.closest(".stat-card");
-    if (!card) {
-        return;
-    }
+    if (!card) return;
     card.classList.remove("excellent", "good", "medium", "low");
     card.classList.add(getPerformanceTier(fps, thresholds).cls);
 }
 
-function formatResolutionLabel(res) {
-    const labels = {
-        "1080": "1080p FHD",
-        "1440": "1440p QHD",
-        "1600": "1600p QHD+",
-        "2160": "4K UHD"
-    };
-    return labels[res] || res;
+function formatQualityLabel(q) {
+    return { low: "Low", medium: "Medium", high: "High", ultra: "Ultra" }[q] || q;
 }
 
-function formatQualityLabel(q) {
-    const labels = { low: "Low", medium: "Medium", high: "High", ultra: "Ultra" };
-    return labels[q] || q;
+function formatRtLabel(rt) {
+    return { off: "RT Kapalı", medium: "RT Orta", ultra: "RT Ultra", pathtracing: "Path Tracing" }[rt] || rt;
+}
+
+function formatUpscaleLabel(u) {
+    return {
+        native: "Native",
+        dlaa: "DLAA",
+        quality: "Quality",
+        balanced: "Balanced",
+        performance: "Performance",
+        ultra_perf: "Ultra Perf"
+    }[u] || u;
 }
 
 function updateResults(result) {
-    if (!result) {
-        console.error("FPS sonucu oluşturulamadı.");
-        return;
-    }
-
+    if (!result) return;
     latestResultSnapshot = result;
 
     const mainTier = getPerformanceTier(result.averageFPS, [120, 60, 30]);
@@ -111,55 +96,67 @@ function updateResults(result) {
 
     const tierBadge = document.getElementById("fpsTierBadge");
     if (tierBadge) {
-        tierBadge.textContent = mainTier.label;
+        tierBadge.textContent = result.isCapped ? `LİMİTLİ (${result.averageFPS} FPS)` : mainTier.label;
         tierBadge.className = `fps-tier-badge ${mainTier.cls}`;
     }
 
-    // SVG performans yayı (0 - 240 FPS aralığı)
     const gaugeFill = document.getElementById("fpsGaugeFill");
     if (gaugeFill) {
-        const arcLength = 251.33; // π * r (r=80)
-        const ratio = Math.min(1, Math.max(0.03, result.averageFPS / 240));
+        const arcLength = 251.33;
+        const maxScale = Math.max(240, result.refreshRate, result.averageFPS);
+        const ratio = Math.min(1, Math.max(0.03, result.averageFPS / maxScale));
         gaugeFill.style.strokeDashoffset = String(arcLength * (1 - ratio));
     }
 
-    const fpsLabelEl = document.getElementById("fpsLabelText");
-    if (fpsLabelEl) {
-        fpsLabelEl.textContent = result.frameGeneration !== "off"
-            ? `GÖRÜNEN FPS (FG ${result.frameGeneration.toUpperCase()})`
-            : "ORTALAMA FPS";
-    }
+    setText("fpsLabelText", result.frameGeneration !== "off"
+        ? `GÖRÜNEN FPS (FG ${result.frameGeneration.toUpperCase()})`
+        : "ORTALAMA FPS");
 
     setText("fpsRange", `${result.minimumFPS} – ${result.maximumFPS} FPS`);
     setText("resultGame", result.game);
 
     const specLine = [
-        formatResolutionLabel(result.resolution),
+        result.resolutionLabel,
         formatQualityLabel(result.quality),
-        result.rt ? "RT Açık" : "RT Kapalı",
-        result.upscaling !== "native" ? `Upscale: ${result.upscaling.toUpperCase()}` : "Native",
-        `${result.ram} GB RAM`
+        result.rtSupported ? formatRtLabel(result.rt) : "RT Yok",
+        formatUpscaleLabel(result.upscaling),
+        `${result.ram} GB`,
+        result.api.toUpperCase()
     ].join(" · ");
     setText("resultSpecs", specLine);
 
     const statusBadge = document.getElementById("resultStatusBadge");
     if (statusBadge) {
-        if (result.isBenchmark) {
-            statusBadge.textContent = "VERIFIED BENCHMARK";
-            statusBadge.className = "status status-verified";
-        } else {
-            statusBadge.textContent = "ESTIMATED MODEL";
-            statusBadge.className = "status";
-        }
+        statusBadge.textContent = result.isCapped ? "FPS CAP AKTİF" : "FRAME-TIME v3";
+        statusBadge.className = result.hzSaturated ? "status status-verified" : "status";
     }
 
-    // Alt istatistik kartları (base sınıfları koruyarak)
+    const hzChip = document.getElementById("hzMatchBadge");
+    if (hzChip) {
+        hzChip.textContent = result.hzStatus;
+        hzChip.className = result.hzSaturated ? "hz-chip is-ok" : "hz-chip";
+    }
+
+    // 4 Stat Cards
     updateStatCardTier(document.getElementById("lowFps"), result.onePercentLow, [60, 30, 15]);
     updateStatCardTier(document.getElementById("zeroLow"), result.zeroPointOneLow, [60, 30, 15]);
     updateStatCardTier(document.getElementById("renderFps"), result.renderedFPS, [120, 60, 30]);
 
-    // Donanım & Darboğaz
-    setText("gpuResult", result.gpu);
+    const latencyEl = document.getElementById("latencyMs");
+    if (latencyEl) {
+        latencyEl.textContent = `${result.totalLatencyMs}`;
+        const card = latencyEl.closest(".stat-card");
+        if (card) {
+            card.classList.remove("excellent", "good", "medium", "low");
+            if (result.totalLatencyMs <= 22) card.classList.add("excellent");
+            else if (result.totalLatencyMs <= 38) card.classList.add("good");
+            else if (result.totalLatencyMs <= 55) card.classList.add("medium");
+            else card.classList.add("low");
+        }
+    }
+
+    // Donanım, Frame-Time & Gerçek Kullanım
+    setText("gpuResult", `${result.gpu} (${result.gpuVram} GB)`);
     setText("cpuResult", result.cpu);
 
     const bottleneckEl = document.getElementById("bottleneck");
@@ -169,19 +166,47 @@ function updateResults(result) {
     }
 
     setText("bottleneckNote", result.bottleneckNote);
-    setText("gpuShareLabel", `GPU %${result.gpuShare}`);
-    setText("cpuShareLabel", `CPU %${result.cpuShare}`);
+    setText("gpuShareLabel", `GPU Kullanım %${result.gpuUtil} · ${result.gpuTimeMs} ms`);
+    setText("cpuShareLabel", `CPU Kullanım %${result.cpuUtil} · ${result.cpuTimeMs} ms`);
 
     const gpuBar = document.getElementById("gpuShareBar");
     const cpuBar = document.getElementById("cpuShareBar");
-    if (gpuBar) {
-        gpuBar.style.width = `${result.gpuShare}%`;
+    if (gpuBar) gpuBar.style.width = `${result.gpuUtil}%`;
+    if (cpuBar) cpuBar.style.width = `${result.cpuUtil}%`;
+
+    // VRAM Barı
+    const vramText = document.getElementById("vramUsageText");
+    const vramBadge = document.getElementById("vramBadge");
+    const vramBar = document.getElementById("vramUsageBar");
+    const vramRatio = Math.min(100, Math.round((result.estimatedVram / Math.max(1, result.gpuVram)) * 100));
+
+    if (vramText) {
+        vramText.textContent = `${result.estimatedVram} GB / ${result.gpuVram} GB`;
     }
-    if (cpuBar) {
-        cpuBar.style.width = `${result.cpuShare}%`;
+    if (vramBar) {
+        vramBar.style.width = `${vramRatio}%`;
+        vramBar.style.background =
+            result.vramStatus === "critical" ? "#fb7185" :
+            result.vramStatus === "warning" ? "#fb923c" :
+            result.vramStatus === "tight" ? "#fbbf24" : "#34d399";
+    }
+    if (vramBadge) {
+        if (result.vramStatus === "critical") {
+            vramBadge.textContent = `TAŞMA (+${result.vramOverflowGb} GB)`;
+            vramBadge.className = "vram-badge is-bad";
+        } else if (result.vramStatus === "warning") {
+            vramBadge.textContent = `SINIR AŞILDI (+${result.vramOverflowGb} GB)`;
+            vramBadge.className = "vram-badge is-warn";
+        } else if (result.vramStatus === "tight") {
+            vramBadge.textContent = "SINIRA YAKIN";
+            vramBadge.className = "vram-badge is-tight";
+        } else {
+            vramBadge.textContent = "YETERLİ";
+            vramBadge.className = "vram-badge is-ok";
+        }
     }
 
-    // Termal analiz
+    // Termal Analiz
     const thermal = result.thermalAnalysis;
     if (thermal) {
         const overallMap = {
@@ -210,11 +235,11 @@ function updateResults(result) {
         const cpuTempBar = document.getElementById("cpuTempBar");
         const gpuTempBar = document.getElementById("gpuTempBar");
         if (cpuTempBar) {
-            cpuTempBar.style.width = `${Math.min(100, Math.round((thermal.cpuTemperature / 100) * 100))}%`;
+            cpuTempBar.style.width = `${Math.min(100, thermal.cpuTemperature)}%`;
             cpuTempBar.style.background = thermal.cpuThermalColor;
         }
         if (gpuTempBar) {
-            gpuTempBar.style.width = `${Math.min(100, Math.round((thermal.gpuTemperature / 100) * 100))}%`;
+            gpuTempBar.style.width = `${Math.min(100, thermal.gpuTemperature)}%`;
             gpuTempBar.style.background = thermal.gpuThermalColor;
         }
 
@@ -261,19 +286,17 @@ function updateResults(result) {
 
 function getLatestSummaryText() {
     const r = latestResultSnapshot;
-    if (!r) {
-        return "";
-    }
+    if (!r) return "";
     return [
-        `FPS Lab Sonuç Özeti`,
-        `Oyun: ${r.game}`,
+        `FPS Lab v3.0 Performans Özeti`,
+        `Oyun: ${r.game} (${r.resolutionLabel}, ${formatQualityLabel(r.quality)}, ${formatRtLabel(r.rt)}, Upscale: ${formatUpscaleLabel(r.upscaling)}, FG: ${r.frameGeneration}, ${r.api.toUpperCase()})`,
         `Platform: ${r.platform}${r.platform === "Laptop" ? ` (GPU ${r.gpuWatt}W / CPU ${r.cpuWatt}W)` : ""}`,
-        `GPU: ${r.gpu}`,
-        `CPU: ${r.cpu}`,
+        `GPU: ${r.gpu} (${r.gpuVram} GB) | Kullanım: %${r.gpuUtil} (${r.gpuTimeMs} ms)`,
+        `CPU: ${r.cpu} | Kullanım: %${r.cpuUtil} (${r.cpuTimeMs} ms)`,
         `RAM: ${r.ram} GB`,
-        `Ayarlar: ${formatResolutionLabel(r.resolution)}, ${formatQualityLabel(r.quality)}, RT: ${r.rt ? "Açık" : "Kapalı"}, Upscaling: ${r.upscaling}, FG: ${r.frameGeneration}`,
-        `Ortalama FPS: ${r.averageFPS} (${r.minimumFPS}-${r.maximumFPS}) | Render FPS: ${r.renderedFPS} | 1% Low: ${r.onePercentLow} | 0.1% Low: ${r.zeroPointOneLow}`,
-        `Darboğaz: ${r.bottleneck} (${r.gpuShare}% GPU / ${r.cpuShare}% CPU)`,
+        `FPS: ${r.averageFPS} Ort (${r.minimumFPS}-${r.maximumFPS}) | Render: ${r.renderedFPS} | 1% Low: ${r.onePercentLow} | 0.1% Low: ${r.zeroPointOneLow}`,
+        `Gecikme: ~${r.totalLatencyMs} ms | VRAM: ${r.estimatedVram} / ${r.gpuVram} GB`,
+        `Darboğaz: ${r.bottleneck} | Monitör: ${r.hzStatus}`,
         `Tahmini Sıcaklık: GPU ${r.thermalAnalysis.gpuTemperature}°C | CPU ${r.thermalAnalysis.cpuTemperature}°C`
     ].join("\n");
 }
